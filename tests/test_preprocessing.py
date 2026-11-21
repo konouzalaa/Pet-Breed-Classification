@@ -10,6 +10,8 @@ from src.preprocessing.filters import mean_filter, gaussian_filter, median_filte
 from src.preprocessing.normalization import intensity_normalization
 from src.preprocessing.contrast import histogram_equalization, calculate_histogram
 from src.preprocessing.contrast import contrast_stretching
+from src.features.colour_features import calculate_statistics
+from src.features.colour_features import calculate_feature_histogram
 
 # 1. Load dataset
 X_train, y_train, train_images = load_split('train')
@@ -74,6 +76,15 @@ stretched_hist = calculate_histogram(stretched_v)
 print("Original histogram total:", np.sum(original_hist))
 print("Equalized histogram total:", np.sum(equalized_hist))
 print("Histograms changed:", np.any(original_hist != equalized_hist))
+
+#extraaaaaaa remove later
+features = calculate_statistics(train_images[0])
+print(features)
+print("Number of features:", len(features))
+
+histogram = calculate_feature_histogram(train_images[0][:, :, 0], 16, (0, 256))
+print(histogram)
+print("Number of bins:", len(histogram))
 
 # 6. Display results
 plt.figure(figsize=(16, 8))
