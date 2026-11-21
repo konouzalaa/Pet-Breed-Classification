@@ -1,4 +1,4 @@
-# CSE480 - Machine Vision Project
+# CSE480 - Computer Vision Project
 
 ## Project Overview
 
