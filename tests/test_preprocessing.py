@@ -12,11 +12,13 @@ from src.preprocessing.contrast import histogram_equalization, calculate_histogr
 from src.preprocessing.contrast import contrast_stretching
 from src.features.colour_features import calculate_statistics
 from src.features.colour_features import calculate_feature_histogram
+from src.features.colour_features import calculate_colour_histograms
+from src.features.colour_features import colour_features
 
 # 1. Load dataset
 X_train, y_train, train_images = load_split('train')
 
-image = train_images[1285]  # one training image 
+image = train_images[0]  # one training image 
 
 # 2. Filtering
 mean_result = mean_filter(image, 3)
@@ -85,6 +87,15 @@ print("Number of features:", len(features))
 histogram = calculate_feature_histogram(train_images[0][:, :, 0], 16, (0, 256))
 print(histogram)
 print("Number of bins:", len(histogram))
+
+histogram_features = calculate_colour_histograms(train_images[0])
+print("Histogram features:", len(histogram_features))
+print("Total histogram counts:", sum(histogram_features))
+
+features = colour_features(train_images[0])
+print("Colour descriptor:", features)
+print("Number of features:", len(features))
+print("Feature vector shape:", features.shape)
 
 # 6. Display results
 plt.figure(figsize=(16, 8))

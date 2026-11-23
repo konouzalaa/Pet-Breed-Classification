@@ -34,3 +34,30 @@ def calculate_statistics(image):
 def calculate_feature_histogram(channel, bins,value_range):
     histogram = np.histogram(channel, bins=bins, range=value_range)[0]
     return histogram
+
+def calculate_colour_histograms(image):
+
+    hsv_image = cv2.cvtColor(image, cv2.COLOR_RGB2HSV)
+
+    rgb_channels = cv2.split(image)
+    hue_channel = hsv_image[:, :, 0]
+
+    histograms = []
+    for channel in rgb_channels:
+      histogram = calculate_feature_histogram(channel, 16, (0, 256))
+      histogram = histogram / channel.size  # Normalize the histogram
+      histograms.extend(histogram)
+
+    hue_histogram = calculate_feature_histogram(hue_channel, 16, (0, 180))
+    hue_histogram = hue_histogram / hue_channel.size  # Normalize the histogram
+    histograms.extend(hue_histogram)
+    return histograms
+
+def colour_features(image):
+
+    statistics = calculate_statistics(image)
+    histograms = calculate_colour_histograms(image)
+
+    features = statistics + histograms
+
+    return np.array(features, dtype=np.float64)
