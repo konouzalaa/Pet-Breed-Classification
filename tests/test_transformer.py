@@ -1,36 +1,112 @@
 import torch
+import os
+import numpy as np
 
-from src.features.transformer import (load_transformer, preprocess_transformer_image,
- extract_transformer_features,
- extract_transformer_features_batch)
+from src.features.transformer import (
+    load_transformer,
+    preprocess_transformer_image,
+    extract_transformer_features,
+    extract_transformer_features_batch
+)
+
 from src.data.load_dataset import load_split
 
-X_train, y_train, train_images = load_split('train')
+os.makedirs("data/features", exist_ok=True)
 
-image = train_images[0]
+# TRAIN
+train_features_path = "data/features/vit_train.npy"
+train_labels_path = "data/features/vit_train_labels.npy"
 
-model = load_transformer()
+if os.path.exists(train_features_path) and os.path.exists(train_labels_path):
 
-tensor = preprocess_transformer_image(image)
+    print("Loading saved TRAIN features...")
+    train_features = np.load(train_features_path)
+    y_train = np.load(train_labels_path)
 
-features = extract_transformer_features(image, model)
+else:
 
-tensor1 = preprocess_transformer_image(train_images[0])
-tensor2 = preprocess_transformer_image(train_images[1])
-tensor3 = preprocess_transformer_image(train_images[2])
+    print("Extracting TRAIN features...")
 
-batch = torch.stack([tensor1, tensor2, tensor3])
+    X_train, y_train, train_images = load_split('train')
 
-features = extract_transformer_features_batch(train_images,model)
+    model = load_transformer()
 
-print("Training feature matrix shape:", features.shape)
-print("Number of images:", features.shape[0])
-print("Features per image:", features.shape[1])
+    train_features = extract_transformer_features_batch(
+        train_images,
+        model
+    )
 
-#print("Batch extraction shape:", features.shape)
+    np.save(train_features_path, train_features)
+    np.save(train_labels_path, y_train.to_numpy())
 
-#print("Batch shape:", batch.shape)
+    print("TRAIN features and labels saved!")
 
-#print("Feature vector shape:", features.shape)
-#print("Feature count:", len(features))
-#print("Feature sample:", features[:10])
+print("TRAIN feature matrix shape:", train_features.shape)
+
+# VAL
+val_features_path = "data/features/vit_val.npy"
+val_labels_path = "data/features/vit_val_labels.npy"
+
+if os.path.exists(val_features_path) and os.path.exists(val_labels_path):
+
+    print("Loading saved VAL features...")
+    val_features = np.load(val_features_path)
+    y_val = np.load(val_labels_path)
+
+else:
+
+    print("Extracting VAL features...")
+
+    X_val, y_val, val_images = load_split('val')
+
+    if 'model' not in locals():
+        model = load_transformer()
+
+    val_features = extract_transformer_features_batch(
+        val_images,
+        model
+    )
+
+    np.save(val_features_path, val_features)
+    np.save(val_labels_path, y_val.to_numpy())
+
+    print("VAL features and labels saved!")
+
+print("VAL feature matrix shape:", val_features.shape)
+
+# TEST
+test_features_path = "data/features/vit_test.npy"
+test_labels_path = "data/features/vit_test_labels.npy"
+
+if os.path.exists(test_features_path) and os.path.exists(test_labels_path):
+
+    print("Loading saved TEST features...")
+    test_features = np.load(test_features_path)
+    y_test = np.load(test_labels_path)
+
+else:
+
+    print("Extracting TEST features...")
+
+    X_test, y_test, test_images = load_split('test')
+
+    if 'model' not in locals():
+        model = load_transformer()
+
+    test_features = extract_transformer_features_batch(
+        test_images,
+        model
+    )
+
+    np.save(test_features_path, test_features)
+    np.save(test_labels_path, y_test.to_numpy())
+
+    print("TEST features and labels saved!")
+
+print("TEST feature matrix shape:", test_features.shape)
+
+print("\n ViT Feature Extraction Summary")
+print("TRAIN:", train_features.shape)
+print("VAL:  ", val_features.shape)
+print("TEST: ", test_features.shape)
+print("Features per image:", train_features.shape[1])
