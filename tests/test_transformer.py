@@ -1,14 +1,9 @@
-import torch
 import os
 import numpy as np
+import time
+import psutil
 
-from src.features.transformer import (
-    load_transformer,
-    preprocess_transformer_image,
-    extract_transformer_features,
-    extract_transformer_features_batch
-)
-
+from src.features.transformer import load_transformer, extract_transformer_features_batch
 from src.data.load_dataset import load_split
 
 os.makedirs("data/features", exist_ok=True)
@@ -16,7 +11,6 @@ os.makedirs("data/features", exist_ok=True)
 # TRAIN
 train_features_path = "data/features/vit_train.npy"
 train_labels_path = "data/features/vit_train_labels.npy"
-
 if os.path.exists(train_features_path) and os.path.exists(train_labels_path):
 
     print("Loading saved TRAIN features...")
@@ -32,8 +26,7 @@ else:
     model = load_transformer()
 
     train_features = extract_transformer_features_batch(
-        train_images,
-        model
+        train_images, model
     )
 
     np.save(train_features_path, train_features)
@@ -63,8 +56,7 @@ else:
         model = load_transformer()
 
     val_features = extract_transformer_features_batch(
-        val_images,
-        model
+        val_images, model
     )
 
     np.save(val_features_path, val_features)
@@ -94,8 +86,7 @@ else:
         model = load_transformer()
 
     test_features = extract_transformer_features_batch(
-        test_images,
-        model
+        test_images, model
     )
 
     np.save(test_features_path, test_features)
@@ -105,8 +96,53 @@ else:
 
 print("TEST feature matrix shape:", test_features.shape)
 
-print("\n ViT Feature Extraction Summary")
+
+print("\n--- ViT Feature Extraction Summary ---")
 print("TRAIN:", train_features.shape)
 print("VAL:  ", val_features.shape)
 print("TEST: ", test_features.shape)
 print("Features per image:", train_features.shape[1])
+
+# MODEL INFO
+model = load_transformer()
+
+print("\n--- ViT Model Information ---")
+print("Architecture:", model.pretrained_cfg.get("architecture"))
+print("Model name:", model.pretrained_cfg.get("model_name"))
+print("Pretrained configuration:", model.pretrained_cfg)
+
+
+# EXTRACTION TIME AND MEMORY MEASUREMENT
+
+print("\nLoading TRAIN images for measurement...")
+
+X_train, y_train, train_images = load_split('train')
+
+process = psutil.Process(os.getpid())
+
+start_memory = process.memory_info().rss / (1024 ** 2)
+
+start_time = time.time()
+
+print("Starting ViT extraction...")
+
+features = extract_transformer_features_batch(
+    train_images,
+    model
+)
+
+end_time = time.time()
+
+end_memory = process.memory_info().rss / (1024 ** 2)
+
+total_time = end_time - start_time
+time_per_image = total_time / len(train_images)
+
+print("\n ViT Extraction Time")
+print("Total extraction time:", round(total_time, 2), "seconds")
+print("Time per image:", round(time_per_image, 4), "seconds")
+
+print("\n ViT Memory Usage ")
+print("Memory before extraction:", round(start_memory, 2), "MB")
+print("Memory after extraction:", round(end_memory, 2), "MB")
+print("Memory difference:", round(end_memory - start_memory, 2), "MB")
