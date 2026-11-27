@@ -1,4 +1,6 @@
 import numpy as np
+import cv2
+import os
 from src.features.sift import extract_sift_features
 
 def collect_sift_descriptors(images, max_descriptors=200):
@@ -25,13 +27,135 @@ def sample_descriptors(descriptors, sample_size=100000):
  sampled_descriptors = descriptors[indices]
  return sampled_descriptors
 
+def build_vocabulary(sampled_descriptors, num_clusters=100):
+   sampled_descriptors = np.float32(sampled_descriptors) # to guarantee it's float32 which compatiable numpy
+   criteria = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 100, 0.2)
+   flags = cv2.KMEANS_PP_CENTERS 
+   compactness, labels, centers = cv2.kmeans(
+    sampled_descriptors,
+    num_clusters,
+    None,
+    criteria,
+    3,
+    flags)
+   return centers
+
+def assign_visual_words(descriptors, vocabulary):
+ differences = descriptors[:, np.newaxis, :] - vocabulary[np.newaxis, :, :]
+ distances = np.sqrt(np.sum(differences ** 2, axis=2)) #euclidean distance
+ visual_word_indices = np.argmin(distances, axis=1)
+ return visual_word_indices
+
+def create_bovw_histogram(descriptors, vocabulary):
+
+    indices = assign_visual_words(descriptors, vocabulary)
+    histogram = np.bincount(indices, minlength=len(vocabulary))
+    histogram = histogram.astype(np.float32)
+    total = np.sum(histogram)
+
+    if total > 0:
+        histogram = histogram / total
+
+    return histogram
+
+def extract_bovw_features(images, vocabulary):
+    all_features = []
+
+    for image in images:
+        keypoints, descriptors = extract_sift_features(image)
+        histogram = create_bovw_histogram(descriptors, vocabulary)
+        all_features.append(histogram)
+
+    return np.array(all_features)
+
+
 
 if __name__ == "__main__":
     from src.data.load_dataset import load_split
+
+    os.makedirs("data/features", exist_ok=True)
+
+    # Load dataset splits
     X, y, images = load_split('train')
+    X_val, y_val, val_images = load_split('val')
+    X_test, y_test, test_images = load_split('test')
 
-    descriptors = collect_sift_descriptors(images)
-    print("Collected descriptors shape:", descriptors.shape)
+    # Load or create shared descriptor sample
+    sample_path = "data/features/bovw_sampled_descriptors.npy"
 
-    sampled_descriptors = sample_descriptors(descriptors)
-    print("Sampled descriptors shape:", sampled_descriptors.shape)
+    if os.path.exists(sample_path):
+        sampled_descriptors = np.load(sample_path)
+        print("Loaded sampled descriptors:", sampled_descriptors.shape)
+
+    else:
+        descriptors = collect_sift_descriptors(images)
+        print("Collected descriptors:", descriptors.shape)
+
+        sampled_descriptors = sample_descriptors(descriptors)
+        np.save(sample_path, sampled_descriptors)
+        print("Sampled descriptors saved:", sampled_descriptors.shape)
+
+    # Build or load vocabularies
+    for k in [100, 200, 500]:
+
+        vocabulary_path = f"data/features/bovw_{k}_vocabulary.npy"
+
+        if os.path.exists(vocabulary_path):
+            vocabulary = np.load(vocabulary_path)
+            print(f"Loaded K={k} vocabulary:", vocabulary.shape)
+
+        else:
+            vocabulary = build_vocabulary(
+                sampled_descriptors,
+                num_clusters=k
+            )
+            np.save(vocabulary_path, vocabulary)
+            print(f"Built and saved K={k} vocabulary:", vocabulary.shape)
+        
+        # Extract TRAIN features
+        train_path = f"data/features/bovw_{k}_train.npy"
+
+        if os.path.exists(train_path):
+            train_features = np.load(train_path)
+            print(f"Loaded K={k} TRAIN:", train_features.shape)
+        else:
+            train_features = extract_bovw_features(images, vocabulary)
+            np.save(train_path, train_features)
+            print(f"Extracted K={k} TRAIN:", train_features.shape)
+
+        np.save(
+            f"data/features/bovw_{k}_train_labels.npy",
+            y.to_numpy()
+        )
+
+        # Extract VAL features
+        val_path = f"data/features/bovw_{k}_val.npy"
+
+        if os.path.exists(val_path):
+            val_features = np.load(val_path)
+            print(f"Loaded K={k} VAL:", val_features.shape)
+        else:
+            val_features = extract_bovw_features(val_images, vocabulary)
+            np.save(val_path, val_features)
+            print(f"Extracted K={k} VAL:", val_features.shape)
+
+        np.save(
+            f"data/features/bovw_{k}_val_labels.npy",
+            y_val.to_numpy()
+        )
+
+        # Extract TEST features
+        test_path = f"data/features/bovw_{k}_test.npy"
+
+        if os.path.exists(test_path):
+            test_features = np.load(test_path)
+            print(f"Loaded K={k} TEST:", test_features.shape)
+        else:
+            test_features = extract_bovw_features(test_images, vocabulary)
+            np.save(test_path, test_features)
+            print(f"Extracted K={k} TEST:", test_features.shape)
+
+        np.save(
+            f"data/features/bovw_{k}_test_labels.npy",
+            y_test.to_numpy()
+        )
