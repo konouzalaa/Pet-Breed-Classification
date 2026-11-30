@@ -59,16 +59,23 @@ def create_bovw_histogram(descriptors, vocabulary):
     return histogram
 
 def extract_bovw_features(images, vocabulary):
+    import time
+
     all_features = []
+    start_time = time.perf_counter()
 
     for image in images:
         keypoints, descriptors = extract_sift_features(image)
         histogram = create_bovw_histogram(descriptors, vocabulary)
         all_features.append(histogram)
 
+    elapsed_time = time.perf_counter() - start_time
+    time_per_image = elapsed_time / len(images) if images else 0    
+
+    print(f"Total extraction time: {elapsed_time:.2f} seconds")
+    print(f"Time per image: {time_per_image:.6f} seconds")
+
     return np.array(all_features)
-
-
 
 if __name__ == "__main__":
     from src.data.load_dataset import load_split
