@@ -1,0 +1,4378 @@
+[
+    {
+        "index": 0,
+        "name": "R_mean",
+        "method": "Colour",
+        "computation": "mean of the R channel",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 1,
+        "name": "G_mean",
+        "method": "Colour",
+        "computation": "mean of the G channel",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 2,
+        "name": "B_mean",
+        "method": "Colour",
+        "computation": "mean of the B channel",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 3,
+        "name": "H_mean",
+        "method": "Colour",
+        "computation": "mean of the H channel",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 4,
+        "name": "S_mean",
+        "method": "Colour",
+        "computation": "mean of the S channel",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 5,
+        "name": "V_mean",
+        "method": "Colour",
+        "computation": "mean of the V channel",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 6,
+        "name": "R_standard_deviation",
+        "method": "Colour",
+        "computation": "standard_deviation of the R channel",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 7,
+        "name": "G_standard_deviation",
+        "method": "Colour",
+        "computation": "standard_deviation of the G channel",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 8,
+        "name": "B_standard_deviation",
+        "method": "Colour",
+        "computation": "standard_deviation of the B channel",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 9,
+        "name": "H_standard_deviation",
+        "method": "Colour",
+        "computation": "standard_deviation of the H channel",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 10,
+        "name": "S_standard_deviation",
+        "method": "Colour",
+        "computation": "standard_deviation of the S channel",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 11,
+        "name": "V_standard_deviation",
+        "method": "Colour",
+        "computation": "standard_deviation of the V channel",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 12,
+        "name": "R_skewness",
+        "method": "Colour",
+        "computation": "skewness of the R channel",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 13,
+        "name": "G_skewness",
+        "method": "Colour",
+        "computation": "skewness of the G channel",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 14,
+        "name": "B_skewness",
+        "method": "Colour",
+        "computation": "skewness of the B channel",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 15,
+        "name": "H_skewness",
+        "method": "Colour",
+        "computation": "skewness of the H channel",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 16,
+        "name": "S_skewness",
+        "method": "Colour",
+        "computation": "skewness of the S channel",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 17,
+        "name": "V_skewness",
+        "method": "Colour",
+        "computation": "skewness of the V channel",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 18,
+        "name": "R_kurtosis",
+        "method": "Colour",
+        "computation": "kurtosis of the R channel",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 19,
+        "name": "G_kurtosis",
+        "method": "Colour",
+        "computation": "kurtosis of the G channel",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 20,
+        "name": "B_kurtosis",
+        "method": "Colour",
+        "computation": "kurtosis of the B channel",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 21,
+        "name": "H_kurtosis",
+        "method": "Colour",
+        "computation": "kurtosis of the H channel",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 22,
+        "name": "S_kurtosis",
+        "method": "Colour",
+        "computation": "kurtosis of the S channel",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 23,
+        "name": "V_kurtosis",
+        "method": "Colour",
+        "computation": "kurtosis of the V channel",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 24,
+        "name": "R_histogram_bin_0",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of R, bin 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 25,
+        "name": "R_histogram_bin_1",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of R, bin 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 26,
+        "name": "R_histogram_bin_2",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of R, bin 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 27,
+        "name": "R_histogram_bin_3",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of R, bin 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 28,
+        "name": "R_histogram_bin_4",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of R, bin 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 29,
+        "name": "R_histogram_bin_5",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of R, bin 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 30,
+        "name": "R_histogram_bin_6",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of R, bin 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 31,
+        "name": "R_histogram_bin_7",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of R, bin 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 32,
+        "name": "R_histogram_bin_8",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of R, bin 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 33,
+        "name": "R_histogram_bin_9",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of R, bin 9",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 34,
+        "name": "R_histogram_bin_10",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of R, bin 10",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 35,
+        "name": "R_histogram_bin_11",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of R, bin 11",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 36,
+        "name": "R_histogram_bin_12",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of R, bin 12",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 37,
+        "name": "R_histogram_bin_13",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of R, bin 13",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 38,
+        "name": "R_histogram_bin_14",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of R, bin 14",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 39,
+        "name": "R_histogram_bin_15",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of R, bin 15",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 40,
+        "name": "G_histogram_bin_0",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of G, bin 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 41,
+        "name": "G_histogram_bin_1",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of G, bin 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 42,
+        "name": "G_histogram_bin_2",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of G, bin 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 43,
+        "name": "G_histogram_bin_3",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of G, bin 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 44,
+        "name": "G_histogram_bin_4",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of G, bin 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 45,
+        "name": "G_histogram_bin_5",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of G, bin 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 46,
+        "name": "G_histogram_bin_6",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of G, bin 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 47,
+        "name": "G_histogram_bin_7",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of G, bin 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 48,
+        "name": "G_histogram_bin_8",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of G, bin 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 49,
+        "name": "G_histogram_bin_9",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of G, bin 9",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 50,
+        "name": "G_histogram_bin_10",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of G, bin 10",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 51,
+        "name": "G_histogram_bin_11",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of G, bin 11",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 52,
+        "name": "G_histogram_bin_12",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of G, bin 12",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 53,
+        "name": "G_histogram_bin_13",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of G, bin 13",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 54,
+        "name": "G_histogram_bin_14",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of G, bin 14",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 55,
+        "name": "G_histogram_bin_15",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of G, bin 15",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 56,
+        "name": "B_histogram_bin_0",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of B, bin 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 57,
+        "name": "B_histogram_bin_1",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of B, bin 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 58,
+        "name": "B_histogram_bin_2",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of B, bin 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 59,
+        "name": "B_histogram_bin_3",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of B, bin 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 60,
+        "name": "B_histogram_bin_4",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of B, bin 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 61,
+        "name": "B_histogram_bin_5",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of B, bin 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 62,
+        "name": "B_histogram_bin_6",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of B, bin 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 63,
+        "name": "B_histogram_bin_7",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of B, bin 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 64,
+        "name": "B_histogram_bin_8",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of B, bin 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 65,
+        "name": "B_histogram_bin_9",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of B, bin 9",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 66,
+        "name": "B_histogram_bin_10",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of B, bin 10",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 67,
+        "name": "B_histogram_bin_11",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of B, bin 11",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 68,
+        "name": "B_histogram_bin_12",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of B, bin 12",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 69,
+        "name": "B_histogram_bin_13",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of B, bin 13",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 70,
+        "name": "B_histogram_bin_14",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of B, bin 14",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 71,
+        "name": "B_histogram_bin_15",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of B, bin 15",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 72,
+        "name": "H_histogram_bin_0",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of H, bin 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 73,
+        "name": "H_histogram_bin_1",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of H, bin 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 74,
+        "name": "H_histogram_bin_2",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of H, bin 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 75,
+        "name": "H_histogram_bin_3",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of H, bin 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 76,
+        "name": "H_histogram_bin_4",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of H, bin 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 77,
+        "name": "H_histogram_bin_5",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of H, bin 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 78,
+        "name": "H_histogram_bin_6",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of H, bin 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 79,
+        "name": "H_histogram_bin_7",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of H, bin 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 80,
+        "name": "H_histogram_bin_8",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of H, bin 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 81,
+        "name": "H_histogram_bin_9",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of H, bin 9",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 82,
+        "name": "H_histogram_bin_10",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of H, bin 10",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 83,
+        "name": "H_histogram_bin_11",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of H, bin 11",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 84,
+        "name": "H_histogram_bin_12",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of H, bin 12",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 85,
+        "name": "H_histogram_bin_13",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of H, bin 13",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 86,
+        "name": "H_histogram_bin_14",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of H, bin 14",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 87,
+        "name": "H_histogram_bin_15",
+        "method": "Colour",
+        "computation": "Normalized 16-bin histogram of H, bin 15",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 88,
+        "name": "LBP_full_image_bin_0",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 89,
+        "name": "LBP_full_image_bin_1",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 90,
+        "name": "LBP_full_image_bin_2",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 91,
+        "name": "LBP_full_image_bin_3",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 92,
+        "name": "LBP_full_image_bin_4",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 93,
+        "name": "LBP_full_image_bin_5",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 94,
+        "name": "LBP_full_image_bin_6",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 95,
+        "name": "LBP_full_image_bin_7",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 96,
+        "name": "LBP_full_image_bin_8",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 97,
+        "name": "LBP_full_image_bin_9",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 9",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 98,
+        "name": "LBP_full_image_bin_10",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 10",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 99,
+        "name": "LBP_full_image_bin_11",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 11",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 100,
+        "name": "LBP_full_image_bin_12",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 12",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 101,
+        "name": "LBP_full_image_bin_13",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 13",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 102,
+        "name": "LBP_full_image_bin_14",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 14",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 103,
+        "name": "LBP_full_image_bin_15",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 15",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 104,
+        "name": "LBP_full_image_bin_16",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 16",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 105,
+        "name": "LBP_full_image_bin_17",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 17",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 106,
+        "name": "LBP_full_image_bin_18",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 18",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 107,
+        "name": "LBP_full_image_bin_19",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 19",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 108,
+        "name": "LBP_full_image_bin_20",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 20",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 109,
+        "name": "LBP_full_image_bin_21",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 21",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 110,
+        "name": "LBP_full_image_bin_22",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 22",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 111,
+        "name": "LBP_full_image_bin_23",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 23",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 112,
+        "name": "LBP_full_image_bin_24",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 24",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 113,
+        "name": "LBP_full_image_bin_25",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 25",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 114,
+        "name": "LBP_full_image_bin_26",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 26",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 115,
+        "name": "LBP_full_image_bin_27",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 27",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 116,
+        "name": "LBP_full_image_bin_28",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 28",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 117,
+        "name": "LBP_full_image_bin_29",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 29",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 118,
+        "name": "LBP_full_image_bin_30",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 30",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 119,
+        "name": "LBP_full_image_bin_31",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 31",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 120,
+        "name": "LBP_full_image_bin_32",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 32",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 121,
+        "name": "LBP_full_image_bin_33",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 33",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 122,
+        "name": "LBP_full_image_bin_34",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 34",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 123,
+        "name": "LBP_full_image_bin_35",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 35",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 124,
+        "name": "LBP_full_image_bin_36",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 36",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 125,
+        "name": "LBP_full_image_bin_37",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 37",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 126,
+        "name": "LBP_full_image_bin_38",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 38",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 127,
+        "name": "LBP_full_image_bin_39",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 39",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 128,
+        "name": "LBP_full_image_bin_40",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 40",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 129,
+        "name": "LBP_full_image_bin_41",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 41",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 130,
+        "name": "LBP_full_image_bin_42",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 42",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 131,
+        "name": "LBP_full_image_bin_43",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 43",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 132,
+        "name": "LBP_full_image_bin_44",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 44",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 133,
+        "name": "LBP_full_image_bin_45",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 45",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 134,
+        "name": "LBP_full_image_bin_46",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 46",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 135,
+        "name": "LBP_full_image_bin_47",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 47",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 136,
+        "name": "LBP_full_image_bin_48",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 48",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 137,
+        "name": "LBP_full_image_bin_49",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 49",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 138,
+        "name": "LBP_full_image_bin_50",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 50",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 139,
+        "name": "LBP_full_image_bin_51",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 51",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 140,
+        "name": "LBP_full_image_bin_52",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 52",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 141,
+        "name": "LBP_full_image_bin_53",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 53",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 142,
+        "name": "LBP_full_image_bin_54",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 54",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 143,
+        "name": "LBP_full_image_bin_55",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 55",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 144,
+        "name": "LBP_full_image_bin_56",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 56",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 145,
+        "name": "LBP_full_image_bin_57",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 57",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 146,
+        "name": "LBP_full_image_bin_58",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, full_image, label 58",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 147,
+        "name": "LBP_top_left_bin_0",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 148,
+        "name": "LBP_top_left_bin_1",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 149,
+        "name": "LBP_top_left_bin_2",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 150,
+        "name": "LBP_top_left_bin_3",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 151,
+        "name": "LBP_top_left_bin_4",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 152,
+        "name": "LBP_top_left_bin_5",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 153,
+        "name": "LBP_top_left_bin_6",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 154,
+        "name": "LBP_top_left_bin_7",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 155,
+        "name": "LBP_top_left_bin_8",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 156,
+        "name": "LBP_top_left_bin_9",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 9",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 157,
+        "name": "LBP_top_left_bin_10",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 10",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 158,
+        "name": "LBP_top_left_bin_11",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 11",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 159,
+        "name": "LBP_top_left_bin_12",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 12",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 160,
+        "name": "LBP_top_left_bin_13",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 13",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 161,
+        "name": "LBP_top_left_bin_14",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 14",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 162,
+        "name": "LBP_top_left_bin_15",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 15",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 163,
+        "name": "LBP_top_left_bin_16",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 16",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 164,
+        "name": "LBP_top_left_bin_17",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 17",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 165,
+        "name": "LBP_top_left_bin_18",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 18",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 166,
+        "name": "LBP_top_left_bin_19",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 19",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 167,
+        "name": "LBP_top_left_bin_20",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 20",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 168,
+        "name": "LBP_top_left_bin_21",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 21",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 169,
+        "name": "LBP_top_left_bin_22",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 22",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 170,
+        "name": "LBP_top_left_bin_23",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 23",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 171,
+        "name": "LBP_top_left_bin_24",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 24",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 172,
+        "name": "LBP_top_left_bin_25",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 25",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 173,
+        "name": "LBP_top_left_bin_26",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 26",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 174,
+        "name": "LBP_top_left_bin_27",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 27",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 175,
+        "name": "LBP_top_left_bin_28",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 28",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 176,
+        "name": "LBP_top_left_bin_29",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 29",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 177,
+        "name": "LBP_top_left_bin_30",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 30",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 178,
+        "name": "LBP_top_left_bin_31",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 31",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 179,
+        "name": "LBP_top_left_bin_32",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 32",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 180,
+        "name": "LBP_top_left_bin_33",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 33",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 181,
+        "name": "LBP_top_left_bin_34",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 34",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 182,
+        "name": "LBP_top_left_bin_35",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 35",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 183,
+        "name": "LBP_top_left_bin_36",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 36",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 184,
+        "name": "LBP_top_left_bin_37",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 37",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 185,
+        "name": "LBP_top_left_bin_38",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 38",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 186,
+        "name": "LBP_top_left_bin_39",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 39",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 187,
+        "name": "LBP_top_left_bin_40",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 40",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 188,
+        "name": "LBP_top_left_bin_41",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 41",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 189,
+        "name": "LBP_top_left_bin_42",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 42",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 190,
+        "name": "LBP_top_left_bin_43",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 43",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 191,
+        "name": "LBP_top_left_bin_44",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 44",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 192,
+        "name": "LBP_top_left_bin_45",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 45",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 193,
+        "name": "LBP_top_left_bin_46",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 46",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 194,
+        "name": "LBP_top_left_bin_47",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 47",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 195,
+        "name": "LBP_top_left_bin_48",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 48",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 196,
+        "name": "LBP_top_left_bin_49",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 49",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 197,
+        "name": "LBP_top_left_bin_50",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 50",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 198,
+        "name": "LBP_top_left_bin_51",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 51",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 199,
+        "name": "LBP_top_left_bin_52",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 52",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 200,
+        "name": "LBP_top_left_bin_53",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 53",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 201,
+        "name": "LBP_top_left_bin_54",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 54",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 202,
+        "name": "LBP_top_left_bin_55",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 55",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 203,
+        "name": "LBP_top_left_bin_56",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 56",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 204,
+        "name": "LBP_top_left_bin_57",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 57",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 205,
+        "name": "LBP_top_left_bin_58",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_left, label 58",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 206,
+        "name": "LBP_top_right_bin_0",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 207,
+        "name": "LBP_top_right_bin_1",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 208,
+        "name": "LBP_top_right_bin_2",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 209,
+        "name": "LBP_top_right_bin_3",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 210,
+        "name": "LBP_top_right_bin_4",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 211,
+        "name": "LBP_top_right_bin_5",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 212,
+        "name": "LBP_top_right_bin_6",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 213,
+        "name": "LBP_top_right_bin_7",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 214,
+        "name": "LBP_top_right_bin_8",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 215,
+        "name": "LBP_top_right_bin_9",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 9",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 216,
+        "name": "LBP_top_right_bin_10",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 10",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 217,
+        "name": "LBP_top_right_bin_11",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 11",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 218,
+        "name": "LBP_top_right_bin_12",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 12",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 219,
+        "name": "LBP_top_right_bin_13",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 13",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 220,
+        "name": "LBP_top_right_bin_14",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 14",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 221,
+        "name": "LBP_top_right_bin_15",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 15",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 222,
+        "name": "LBP_top_right_bin_16",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 16",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 223,
+        "name": "LBP_top_right_bin_17",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 17",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 224,
+        "name": "LBP_top_right_bin_18",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 18",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 225,
+        "name": "LBP_top_right_bin_19",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 19",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 226,
+        "name": "LBP_top_right_bin_20",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 20",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 227,
+        "name": "LBP_top_right_bin_21",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 21",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 228,
+        "name": "LBP_top_right_bin_22",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 22",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 229,
+        "name": "LBP_top_right_bin_23",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 23",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 230,
+        "name": "LBP_top_right_bin_24",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 24",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 231,
+        "name": "LBP_top_right_bin_25",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 25",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 232,
+        "name": "LBP_top_right_bin_26",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 26",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 233,
+        "name": "LBP_top_right_bin_27",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 27",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 234,
+        "name": "LBP_top_right_bin_28",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 28",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 235,
+        "name": "LBP_top_right_bin_29",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 29",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 236,
+        "name": "LBP_top_right_bin_30",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 30",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 237,
+        "name": "LBP_top_right_bin_31",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 31",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 238,
+        "name": "LBP_top_right_bin_32",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 32",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 239,
+        "name": "LBP_top_right_bin_33",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 33",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 240,
+        "name": "LBP_top_right_bin_34",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 34",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 241,
+        "name": "LBP_top_right_bin_35",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 35",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 242,
+        "name": "LBP_top_right_bin_36",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 36",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 243,
+        "name": "LBP_top_right_bin_37",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 37",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 244,
+        "name": "LBP_top_right_bin_38",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 38",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 245,
+        "name": "LBP_top_right_bin_39",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 39",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 246,
+        "name": "LBP_top_right_bin_40",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 40",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 247,
+        "name": "LBP_top_right_bin_41",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 41",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 248,
+        "name": "LBP_top_right_bin_42",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 42",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 249,
+        "name": "LBP_top_right_bin_43",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 43",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 250,
+        "name": "LBP_top_right_bin_44",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 44",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 251,
+        "name": "LBP_top_right_bin_45",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 45",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 252,
+        "name": "LBP_top_right_bin_46",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 46",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 253,
+        "name": "LBP_top_right_bin_47",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 47",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 254,
+        "name": "LBP_top_right_bin_48",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 48",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 255,
+        "name": "LBP_top_right_bin_49",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 49",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 256,
+        "name": "LBP_top_right_bin_50",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 50",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 257,
+        "name": "LBP_top_right_bin_51",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 51",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 258,
+        "name": "LBP_top_right_bin_52",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 52",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 259,
+        "name": "LBP_top_right_bin_53",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 53",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 260,
+        "name": "LBP_top_right_bin_54",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 54",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 261,
+        "name": "LBP_top_right_bin_55",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 55",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 262,
+        "name": "LBP_top_right_bin_56",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 56",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 263,
+        "name": "LBP_top_right_bin_57",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 57",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 264,
+        "name": "LBP_top_right_bin_58",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, top_right, label 58",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 265,
+        "name": "LBP_bottom_left_bin_0",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 266,
+        "name": "LBP_bottom_left_bin_1",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 267,
+        "name": "LBP_bottom_left_bin_2",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 268,
+        "name": "LBP_bottom_left_bin_3",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 269,
+        "name": "LBP_bottom_left_bin_4",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 270,
+        "name": "LBP_bottom_left_bin_5",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 271,
+        "name": "LBP_bottom_left_bin_6",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 272,
+        "name": "LBP_bottom_left_bin_7",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 273,
+        "name": "LBP_bottom_left_bin_8",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 274,
+        "name": "LBP_bottom_left_bin_9",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 9",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 275,
+        "name": "LBP_bottom_left_bin_10",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 10",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 276,
+        "name": "LBP_bottom_left_bin_11",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 11",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 277,
+        "name": "LBP_bottom_left_bin_12",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 12",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 278,
+        "name": "LBP_bottom_left_bin_13",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 13",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 279,
+        "name": "LBP_bottom_left_bin_14",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 14",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 280,
+        "name": "LBP_bottom_left_bin_15",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 15",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 281,
+        "name": "LBP_bottom_left_bin_16",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 16",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 282,
+        "name": "LBP_bottom_left_bin_17",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 17",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 283,
+        "name": "LBP_bottom_left_bin_18",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 18",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 284,
+        "name": "LBP_bottom_left_bin_19",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 19",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 285,
+        "name": "LBP_bottom_left_bin_20",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 20",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 286,
+        "name": "LBP_bottom_left_bin_21",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 21",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 287,
+        "name": "LBP_bottom_left_bin_22",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 22",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 288,
+        "name": "LBP_bottom_left_bin_23",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 23",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 289,
+        "name": "LBP_bottom_left_bin_24",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 24",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 290,
+        "name": "LBP_bottom_left_bin_25",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 25",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 291,
+        "name": "LBP_bottom_left_bin_26",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 26",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 292,
+        "name": "LBP_bottom_left_bin_27",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 27",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 293,
+        "name": "LBP_bottom_left_bin_28",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 28",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 294,
+        "name": "LBP_bottom_left_bin_29",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 29",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 295,
+        "name": "LBP_bottom_left_bin_30",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 30",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 296,
+        "name": "LBP_bottom_left_bin_31",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 31",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 297,
+        "name": "LBP_bottom_left_bin_32",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 32",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 298,
+        "name": "LBP_bottom_left_bin_33",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 33",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 299,
+        "name": "LBP_bottom_left_bin_34",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 34",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 300,
+        "name": "LBP_bottom_left_bin_35",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 35",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 301,
+        "name": "LBP_bottom_left_bin_36",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 36",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 302,
+        "name": "LBP_bottom_left_bin_37",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 37",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 303,
+        "name": "LBP_bottom_left_bin_38",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 38",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 304,
+        "name": "LBP_bottom_left_bin_39",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 39",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 305,
+        "name": "LBP_bottom_left_bin_40",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 40",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 306,
+        "name": "LBP_bottom_left_bin_41",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 41",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 307,
+        "name": "LBP_bottom_left_bin_42",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 42",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 308,
+        "name": "LBP_bottom_left_bin_43",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 43",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 309,
+        "name": "LBP_bottom_left_bin_44",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 44",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 310,
+        "name": "LBP_bottom_left_bin_45",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 45",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 311,
+        "name": "LBP_bottom_left_bin_46",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 46",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 312,
+        "name": "LBP_bottom_left_bin_47",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 47",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 313,
+        "name": "LBP_bottom_left_bin_48",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 48",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 314,
+        "name": "LBP_bottom_left_bin_49",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 49",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 315,
+        "name": "LBP_bottom_left_bin_50",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 50",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 316,
+        "name": "LBP_bottom_left_bin_51",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 51",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 317,
+        "name": "LBP_bottom_left_bin_52",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 52",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 318,
+        "name": "LBP_bottom_left_bin_53",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 53",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 319,
+        "name": "LBP_bottom_left_bin_54",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 54",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 320,
+        "name": "LBP_bottom_left_bin_55",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 55",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 321,
+        "name": "LBP_bottom_left_bin_56",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 56",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 322,
+        "name": "LBP_bottom_left_bin_57",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 57",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 323,
+        "name": "LBP_bottom_left_bin_58",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_left, label 58",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 324,
+        "name": "LBP_bottom_right_bin_0",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 325,
+        "name": "LBP_bottom_right_bin_1",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 326,
+        "name": "LBP_bottom_right_bin_2",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 327,
+        "name": "LBP_bottom_right_bin_3",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 328,
+        "name": "LBP_bottom_right_bin_4",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 329,
+        "name": "LBP_bottom_right_bin_5",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 330,
+        "name": "LBP_bottom_right_bin_6",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 331,
+        "name": "LBP_bottom_right_bin_7",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 332,
+        "name": "LBP_bottom_right_bin_8",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 333,
+        "name": "LBP_bottom_right_bin_9",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 9",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 334,
+        "name": "LBP_bottom_right_bin_10",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 10",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 335,
+        "name": "LBP_bottom_right_bin_11",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 11",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 336,
+        "name": "LBP_bottom_right_bin_12",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 12",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 337,
+        "name": "LBP_bottom_right_bin_13",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 13",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 338,
+        "name": "LBP_bottom_right_bin_14",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 14",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 339,
+        "name": "LBP_bottom_right_bin_15",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 15",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 340,
+        "name": "LBP_bottom_right_bin_16",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 16",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 341,
+        "name": "LBP_bottom_right_bin_17",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 17",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 342,
+        "name": "LBP_bottom_right_bin_18",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 18",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 343,
+        "name": "LBP_bottom_right_bin_19",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 19",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 344,
+        "name": "LBP_bottom_right_bin_20",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 20",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 345,
+        "name": "LBP_bottom_right_bin_21",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 21",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 346,
+        "name": "LBP_bottom_right_bin_22",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 22",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 347,
+        "name": "LBP_bottom_right_bin_23",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 23",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 348,
+        "name": "LBP_bottom_right_bin_24",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 24",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 349,
+        "name": "LBP_bottom_right_bin_25",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 25",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 350,
+        "name": "LBP_bottom_right_bin_26",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 26",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 351,
+        "name": "LBP_bottom_right_bin_27",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 27",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 352,
+        "name": "LBP_bottom_right_bin_28",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 28",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 353,
+        "name": "LBP_bottom_right_bin_29",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 29",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 354,
+        "name": "LBP_bottom_right_bin_30",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 30",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 355,
+        "name": "LBP_bottom_right_bin_31",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 31",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 356,
+        "name": "LBP_bottom_right_bin_32",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 32",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 357,
+        "name": "LBP_bottom_right_bin_33",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 33",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 358,
+        "name": "LBP_bottom_right_bin_34",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 34",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 359,
+        "name": "LBP_bottom_right_bin_35",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 35",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 360,
+        "name": "LBP_bottom_right_bin_36",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 36",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 361,
+        "name": "LBP_bottom_right_bin_37",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 37",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 362,
+        "name": "LBP_bottom_right_bin_38",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 38",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 363,
+        "name": "LBP_bottom_right_bin_39",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 39",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 364,
+        "name": "LBP_bottom_right_bin_40",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 40",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 365,
+        "name": "LBP_bottom_right_bin_41",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 41",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 366,
+        "name": "LBP_bottom_right_bin_42",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 42",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 367,
+        "name": "LBP_bottom_right_bin_43",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 43",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 368,
+        "name": "LBP_bottom_right_bin_44",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 44",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 369,
+        "name": "LBP_bottom_right_bin_45",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 45",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 370,
+        "name": "LBP_bottom_right_bin_46",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 46",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 371,
+        "name": "LBP_bottom_right_bin_47",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 47",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 372,
+        "name": "LBP_bottom_right_bin_48",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 48",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 373,
+        "name": "LBP_bottom_right_bin_49",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 49",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 374,
+        "name": "LBP_bottom_right_bin_50",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 50",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 375,
+        "name": "LBP_bottom_right_bin_51",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 51",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 376,
+        "name": "LBP_bottom_right_bin_52",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 52",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 377,
+        "name": "LBP_bottom_right_bin_53",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 53",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 378,
+        "name": "LBP_bottom_right_bin_54",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 54",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 379,
+        "name": "LBP_bottom_right_bin_55",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 55",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 380,
+        "name": "LBP_bottom_right_bin_56",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 56",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 381,
+        "name": "LBP_bottom_right_bin_57",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 57",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 382,
+        "name": "LBP_bottom_right_bin_58",
+        "method": "LBP",
+        "computation": "Normalized uniform LBP histogram, bottom_right, label 58",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 383,
+        "name": "GLCM_contrast_0_degrees",
+        "method": "GLCM",
+        "computation": "contrast at distance 1 and angle 0 degrees, 16 gray levels",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 384,
+        "name": "GLCM_homogeneity_0_degrees",
+        "method": "GLCM",
+        "computation": "homogeneity at distance 1 and angle 0 degrees, 16 gray levels",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 385,
+        "name": "GLCM_energy_0_degrees",
+        "method": "GLCM",
+        "computation": "energy at distance 1 and angle 0 degrees, 16 gray levels",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 386,
+        "name": "GLCM_correlation_0_degrees",
+        "method": "GLCM",
+        "computation": "correlation at distance 1 and angle 0 degrees, 16 gray levels",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 387,
+        "name": "GLCM_entropy_0_degrees",
+        "method": "GLCM",
+        "computation": "entropy at distance 1 and angle 0 degrees, 16 gray levels",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 388,
+        "name": "GLCM_contrast_45_degrees",
+        "method": "GLCM",
+        "computation": "contrast at distance 1 and angle 45 degrees, 16 gray levels",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 389,
+        "name": "GLCM_homogeneity_45_degrees",
+        "method": "GLCM",
+        "computation": "homogeneity at distance 1 and angle 45 degrees, 16 gray levels",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 390,
+        "name": "GLCM_energy_45_degrees",
+        "method": "GLCM",
+        "computation": "energy at distance 1 and angle 45 degrees, 16 gray levels",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 391,
+        "name": "GLCM_correlation_45_degrees",
+        "method": "GLCM",
+        "computation": "correlation at distance 1 and angle 45 degrees, 16 gray levels",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 392,
+        "name": "GLCM_entropy_45_degrees",
+        "method": "GLCM",
+        "computation": "entropy at distance 1 and angle 45 degrees, 16 gray levels",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 393,
+        "name": "GLCM_contrast_90_degrees",
+        "method": "GLCM",
+        "computation": "contrast at distance 1 and angle 90 degrees, 16 gray levels",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 394,
+        "name": "GLCM_homogeneity_90_degrees",
+        "method": "GLCM",
+        "computation": "homogeneity at distance 1 and angle 90 degrees, 16 gray levels",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 395,
+        "name": "GLCM_energy_90_degrees",
+        "method": "GLCM",
+        "computation": "energy at distance 1 and angle 90 degrees, 16 gray levels",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 396,
+        "name": "GLCM_correlation_90_degrees",
+        "method": "GLCM",
+        "computation": "correlation at distance 1 and angle 90 degrees, 16 gray levels",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 397,
+        "name": "GLCM_entropy_90_degrees",
+        "method": "GLCM",
+        "computation": "entropy at distance 1 and angle 90 degrees, 16 gray levels",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 398,
+        "name": "GLCM_contrast_135_degrees",
+        "method": "GLCM",
+        "computation": "contrast at distance 1 and angle 135 degrees, 16 gray levels",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 399,
+        "name": "GLCM_homogeneity_135_degrees",
+        "method": "GLCM",
+        "computation": "homogeneity at distance 1 and angle 135 degrees, 16 gray levels",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 400,
+        "name": "GLCM_energy_135_degrees",
+        "method": "GLCM",
+        "computation": "energy at distance 1 and angle 135 degrees, 16 gray levels",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 401,
+        "name": "GLCM_correlation_135_degrees",
+        "method": "GLCM",
+        "computation": "correlation at distance 1 and angle 135 degrees, 16 gray levels",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 402,
+        "name": "GLCM_entropy_135_degrees",
+        "method": "GLCM",
+        "computation": "entropy at distance 1 and angle 135 degrees, 16 gray levels",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 403,
+        "name": "HOG_pooled_row_0_col_0_bin_0",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 0), orientation bin 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 404,
+        "name": "HOG_pooled_row_0_col_0_bin_1",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 0), orientation bin 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 405,
+        "name": "HOG_pooled_row_0_col_0_bin_2",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 0), orientation bin 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 406,
+        "name": "HOG_pooled_row_0_col_0_bin_3",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 0), orientation bin 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 407,
+        "name": "HOG_pooled_row_0_col_0_bin_4",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 0), orientation bin 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 408,
+        "name": "HOG_pooled_row_0_col_0_bin_5",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 0), orientation bin 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 409,
+        "name": "HOG_pooled_row_0_col_0_bin_6",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 0), orientation bin 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 410,
+        "name": "HOG_pooled_row_0_col_0_bin_7",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 0), orientation bin 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 411,
+        "name": "HOG_pooled_row_0_col_0_bin_8",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 0), orientation bin 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 412,
+        "name": "HOG_pooled_row_0_col_1_bin_0",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 1), orientation bin 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 413,
+        "name": "HOG_pooled_row_0_col_1_bin_1",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 1), orientation bin 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 414,
+        "name": "HOG_pooled_row_0_col_1_bin_2",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 1), orientation bin 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 415,
+        "name": "HOG_pooled_row_0_col_1_bin_3",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 1), orientation bin 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 416,
+        "name": "HOG_pooled_row_0_col_1_bin_4",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 1), orientation bin 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 417,
+        "name": "HOG_pooled_row_0_col_1_bin_5",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 1), orientation bin 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 418,
+        "name": "HOG_pooled_row_0_col_1_bin_6",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 1), orientation bin 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 419,
+        "name": "HOG_pooled_row_0_col_1_bin_7",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 1), orientation bin 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 420,
+        "name": "HOG_pooled_row_0_col_1_bin_8",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 1), orientation bin 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 421,
+        "name": "HOG_pooled_row_0_col_2_bin_0",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 2), orientation bin 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 422,
+        "name": "HOG_pooled_row_0_col_2_bin_1",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 2), orientation bin 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 423,
+        "name": "HOG_pooled_row_0_col_2_bin_2",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 2), orientation bin 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 424,
+        "name": "HOG_pooled_row_0_col_2_bin_3",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 2), orientation bin 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 425,
+        "name": "HOG_pooled_row_0_col_2_bin_4",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 2), orientation bin 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 426,
+        "name": "HOG_pooled_row_0_col_2_bin_5",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 2), orientation bin 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 427,
+        "name": "HOG_pooled_row_0_col_2_bin_6",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 2), orientation bin 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 428,
+        "name": "HOG_pooled_row_0_col_2_bin_7",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 2), orientation bin 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 429,
+        "name": "HOG_pooled_row_0_col_2_bin_8",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 2), orientation bin 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 430,
+        "name": "HOG_pooled_row_0_col_3_bin_0",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 3), orientation bin 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 431,
+        "name": "HOG_pooled_row_0_col_3_bin_1",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 3), orientation bin 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 432,
+        "name": "HOG_pooled_row_0_col_3_bin_2",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 3), orientation bin 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 433,
+        "name": "HOG_pooled_row_0_col_3_bin_3",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 3), orientation bin 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 434,
+        "name": "HOG_pooled_row_0_col_3_bin_4",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 3), orientation bin 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 435,
+        "name": "HOG_pooled_row_0_col_3_bin_5",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 3), orientation bin 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 436,
+        "name": "HOG_pooled_row_0_col_3_bin_6",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 3), orientation bin 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 437,
+        "name": "HOG_pooled_row_0_col_3_bin_7",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 3), orientation bin 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 438,
+        "name": "HOG_pooled_row_0_col_3_bin_8",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (0, 3), orientation bin 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 439,
+        "name": "HOG_pooled_row_1_col_0_bin_0",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 0), orientation bin 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 440,
+        "name": "HOG_pooled_row_1_col_0_bin_1",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 0), orientation bin 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 441,
+        "name": "HOG_pooled_row_1_col_0_bin_2",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 0), orientation bin 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 442,
+        "name": "HOG_pooled_row_1_col_0_bin_3",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 0), orientation bin 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 443,
+        "name": "HOG_pooled_row_1_col_0_bin_4",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 0), orientation bin 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 444,
+        "name": "HOG_pooled_row_1_col_0_bin_5",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 0), orientation bin 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 445,
+        "name": "HOG_pooled_row_1_col_0_bin_6",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 0), orientation bin 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 446,
+        "name": "HOG_pooled_row_1_col_0_bin_7",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 0), orientation bin 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 447,
+        "name": "HOG_pooled_row_1_col_0_bin_8",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 0), orientation bin 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 448,
+        "name": "HOG_pooled_row_1_col_1_bin_0",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 1), orientation bin 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 449,
+        "name": "HOG_pooled_row_1_col_1_bin_1",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 1), orientation bin 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 450,
+        "name": "HOG_pooled_row_1_col_1_bin_2",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 1), orientation bin 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 451,
+        "name": "HOG_pooled_row_1_col_1_bin_3",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 1), orientation bin 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 452,
+        "name": "HOG_pooled_row_1_col_1_bin_4",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 1), orientation bin 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 453,
+        "name": "HOG_pooled_row_1_col_1_bin_5",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 1), orientation bin 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 454,
+        "name": "HOG_pooled_row_1_col_1_bin_6",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 1), orientation bin 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 455,
+        "name": "HOG_pooled_row_1_col_1_bin_7",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 1), orientation bin 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 456,
+        "name": "HOG_pooled_row_1_col_1_bin_8",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 1), orientation bin 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 457,
+        "name": "HOG_pooled_row_1_col_2_bin_0",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 2), orientation bin 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 458,
+        "name": "HOG_pooled_row_1_col_2_bin_1",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 2), orientation bin 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 459,
+        "name": "HOG_pooled_row_1_col_2_bin_2",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 2), orientation bin 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 460,
+        "name": "HOG_pooled_row_1_col_2_bin_3",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 2), orientation bin 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 461,
+        "name": "HOG_pooled_row_1_col_2_bin_4",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 2), orientation bin 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 462,
+        "name": "HOG_pooled_row_1_col_2_bin_5",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 2), orientation bin 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 463,
+        "name": "HOG_pooled_row_1_col_2_bin_6",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 2), orientation bin 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 464,
+        "name": "HOG_pooled_row_1_col_2_bin_7",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 2), orientation bin 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 465,
+        "name": "HOG_pooled_row_1_col_2_bin_8",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 2), orientation bin 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 466,
+        "name": "HOG_pooled_row_1_col_3_bin_0",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 3), orientation bin 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 467,
+        "name": "HOG_pooled_row_1_col_3_bin_1",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 3), orientation bin 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 468,
+        "name": "HOG_pooled_row_1_col_3_bin_2",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 3), orientation bin 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 469,
+        "name": "HOG_pooled_row_1_col_3_bin_3",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 3), orientation bin 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 470,
+        "name": "HOG_pooled_row_1_col_3_bin_4",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 3), orientation bin 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 471,
+        "name": "HOG_pooled_row_1_col_3_bin_5",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 3), orientation bin 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 472,
+        "name": "HOG_pooled_row_1_col_3_bin_6",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 3), orientation bin 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 473,
+        "name": "HOG_pooled_row_1_col_3_bin_7",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 3), orientation bin 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 474,
+        "name": "HOG_pooled_row_1_col_3_bin_8",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (1, 3), orientation bin 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 475,
+        "name": "HOG_pooled_row_2_col_0_bin_0",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 0), orientation bin 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 476,
+        "name": "HOG_pooled_row_2_col_0_bin_1",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 0), orientation bin 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 477,
+        "name": "HOG_pooled_row_2_col_0_bin_2",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 0), orientation bin 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 478,
+        "name": "HOG_pooled_row_2_col_0_bin_3",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 0), orientation bin 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 479,
+        "name": "HOG_pooled_row_2_col_0_bin_4",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 0), orientation bin 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 480,
+        "name": "HOG_pooled_row_2_col_0_bin_5",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 0), orientation bin 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 481,
+        "name": "HOG_pooled_row_2_col_0_bin_6",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 0), orientation bin 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 482,
+        "name": "HOG_pooled_row_2_col_0_bin_7",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 0), orientation bin 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 483,
+        "name": "HOG_pooled_row_2_col_0_bin_8",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 0), orientation bin 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 484,
+        "name": "HOG_pooled_row_2_col_1_bin_0",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 1), orientation bin 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 485,
+        "name": "HOG_pooled_row_2_col_1_bin_1",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 1), orientation bin 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 486,
+        "name": "HOG_pooled_row_2_col_1_bin_2",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 1), orientation bin 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 487,
+        "name": "HOG_pooled_row_2_col_1_bin_3",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 1), orientation bin 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 488,
+        "name": "HOG_pooled_row_2_col_1_bin_4",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 1), orientation bin 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 489,
+        "name": "HOG_pooled_row_2_col_1_bin_5",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 1), orientation bin 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 490,
+        "name": "HOG_pooled_row_2_col_1_bin_6",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 1), orientation bin 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 491,
+        "name": "HOG_pooled_row_2_col_1_bin_7",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 1), orientation bin 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 492,
+        "name": "HOG_pooled_row_2_col_1_bin_8",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 1), orientation bin 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 493,
+        "name": "HOG_pooled_row_2_col_2_bin_0",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 2), orientation bin 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 494,
+        "name": "HOG_pooled_row_2_col_2_bin_1",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 2), orientation bin 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 495,
+        "name": "HOG_pooled_row_2_col_2_bin_2",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 2), orientation bin 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 496,
+        "name": "HOG_pooled_row_2_col_2_bin_3",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 2), orientation bin 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 497,
+        "name": "HOG_pooled_row_2_col_2_bin_4",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 2), orientation bin 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 498,
+        "name": "HOG_pooled_row_2_col_2_bin_5",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 2), orientation bin 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 499,
+        "name": "HOG_pooled_row_2_col_2_bin_6",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 2), orientation bin 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 500,
+        "name": "HOG_pooled_row_2_col_2_bin_7",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 2), orientation bin 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 501,
+        "name": "HOG_pooled_row_2_col_2_bin_8",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 2), orientation bin 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 502,
+        "name": "HOG_pooled_row_2_col_3_bin_0",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 3), orientation bin 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 503,
+        "name": "HOG_pooled_row_2_col_3_bin_1",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 3), orientation bin 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 504,
+        "name": "HOG_pooled_row_2_col_3_bin_2",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 3), orientation bin 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 505,
+        "name": "HOG_pooled_row_2_col_3_bin_3",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 3), orientation bin 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 506,
+        "name": "HOG_pooled_row_2_col_3_bin_4",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 3), orientation bin 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 507,
+        "name": "HOG_pooled_row_2_col_3_bin_5",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 3), orientation bin 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 508,
+        "name": "HOG_pooled_row_2_col_3_bin_6",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 3), orientation bin 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 509,
+        "name": "HOG_pooled_row_2_col_3_bin_7",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 3), orientation bin 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 510,
+        "name": "HOG_pooled_row_2_col_3_bin_8",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (2, 3), orientation bin 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 511,
+        "name": "HOG_pooled_row_3_col_0_bin_0",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 0), orientation bin 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 512,
+        "name": "HOG_pooled_row_3_col_0_bin_1",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 0), orientation bin 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 513,
+        "name": "HOG_pooled_row_3_col_0_bin_2",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 0), orientation bin 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 514,
+        "name": "HOG_pooled_row_3_col_0_bin_3",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 0), orientation bin 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 515,
+        "name": "HOG_pooled_row_3_col_0_bin_4",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 0), orientation bin 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 516,
+        "name": "HOG_pooled_row_3_col_0_bin_5",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 0), orientation bin 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 517,
+        "name": "HOG_pooled_row_3_col_0_bin_6",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 0), orientation bin 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 518,
+        "name": "HOG_pooled_row_3_col_0_bin_7",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 0), orientation bin 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 519,
+        "name": "HOG_pooled_row_3_col_0_bin_8",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 0), orientation bin 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 520,
+        "name": "HOG_pooled_row_3_col_1_bin_0",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 1), orientation bin 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 521,
+        "name": "HOG_pooled_row_3_col_1_bin_1",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 1), orientation bin 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 522,
+        "name": "HOG_pooled_row_3_col_1_bin_2",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 1), orientation bin 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 523,
+        "name": "HOG_pooled_row_3_col_1_bin_3",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 1), orientation bin 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 524,
+        "name": "HOG_pooled_row_3_col_1_bin_4",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 1), orientation bin 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 525,
+        "name": "HOG_pooled_row_3_col_1_bin_5",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 1), orientation bin 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 526,
+        "name": "HOG_pooled_row_3_col_1_bin_6",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 1), orientation bin 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 527,
+        "name": "HOG_pooled_row_3_col_1_bin_7",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 1), orientation bin 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 528,
+        "name": "HOG_pooled_row_3_col_1_bin_8",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 1), orientation bin 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 529,
+        "name": "HOG_pooled_row_3_col_2_bin_0",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 2), orientation bin 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 530,
+        "name": "HOG_pooled_row_3_col_2_bin_1",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 2), orientation bin 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 531,
+        "name": "HOG_pooled_row_3_col_2_bin_2",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 2), orientation bin 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 532,
+        "name": "HOG_pooled_row_3_col_2_bin_3",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 2), orientation bin 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 533,
+        "name": "HOG_pooled_row_3_col_2_bin_4",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 2), orientation bin 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 534,
+        "name": "HOG_pooled_row_3_col_2_bin_5",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 2), orientation bin 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 535,
+        "name": "HOG_pooled_row_3_col_2_bin_6",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 2), orientation bin 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 536,
+        "name": "HOG_pooled_row_3_col_2_bin_7",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 2), orientation bin 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 537,
+        "name": "HOG_pooled_row_3_col_2_bin_8",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 2), orientation bin 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 538,
+        "name": "HOG_pooled_row_3_col_3_bin_0",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 3), orientation bin 0",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 539,
+        "name": "HOG_pooled_row_3_col_3_bin_1",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 3), orientation bin 1",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 540,
+        "name": "HOG_pooled_row_3_col_3_bin_2",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 3), orientation bin 2",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 541,
+        "name": "HOG_pooled_row_3_col_3_bin_3",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 3), orientation bin 3",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 542,
+        "name": "HOG_pooled_row_3_col_3_bin_4",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 3), orientation bin 4",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 543,
+        "name": "HOG_pooled_row_3_col_3_bin_5",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 3), orientation bin 5",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 544,
+        "name": "HOG_pooled_row_3_col_3_bin_6",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 3), orientation bin 6",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 545,
+        "name": "HOG_pooled_row_3_col_3_bin_7",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 3), orientation bin 7",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    },
+    {
+        "index": 546,
+        "name": "HOG_pooled_row_3_col_3_bin_8",
+        "method": "Pooled HOG",
+        "computation": "Normalized orientation histogram, pooled region (3, 3), orientation bin 8",
+        "preprocessing": "RGB input resized to 64x64; grayscale conversion where required",
+        "resolution": "64x64"
+    }
+]
