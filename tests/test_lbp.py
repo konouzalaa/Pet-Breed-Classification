@@ -30,14 +30,19 @@ print("LBP image shape:", lbp_image.shape)
 print("Minimum LBP code:", lbp_image.min())
 print("Maximum LBP code:", lbp_image.max())
 
-plt.figure(figsize=(10, 5))
+plt.figure(figsize=(15, 5))
 
-plt.subplot(1, 2, 1)
+plt.subplot(1, 3, 1)
 plt.imshow(image)
 plt.title("Original Image")
 plt.axis("off")
 
-plt.subplot(1, 2, 2)
+plt.subplot(1, 3, 2)
+plt.imshow(uniform_image, cmap="gray")
+plt.title("Uniform LBP Image")
+plt.axis("off")
+
+plt.subplot(1, 3, 3)
 plt.imshow(lbp_image, cmap="gray")
 plt.title("LBP Image")
 plt.axis("off")

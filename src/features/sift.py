@@ -14,7 +14,7 @@ def extract_sift_features(image):
 if __name__ == "__main__":
     from src.data.load_dataset import load_split
 
-    X, y, images = load_split('train')
+    x, y, images = load_split('train')
 
     keypoints, descriptors = extract_sift_features(images[0])
 

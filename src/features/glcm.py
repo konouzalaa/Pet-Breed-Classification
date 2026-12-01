@@ -6,6 +6,7 @@ def calculate_glcm(image, distance=1, angle=0, levels=16):
     quantized = ( gray.astype(np.int32) * levels) // 256  # Reduce intensity values to the selected number of gray levels
     offsets = {0: (0, 1),45: (-1, 1), 90: (-1, 0),135: (-1, -1) } # Define pixel offsets for each angle
     dy, dx = offsets[angle]
+    #todo: multiply distance with dy and dx to get the correct offset for the specified distance
     height, width = quantized.shape
     # Determine valid pixel regions without wrapping around image borders
     if dy >= 0:

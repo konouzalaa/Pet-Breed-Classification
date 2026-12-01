@@ -23,3 +23,27 @@ features = glcm_features(image)# Test the complete descriptor
 print("\nFeature vector shape:", features.shape)
 print("Feature count:", len(features))
 print("Feature values:", features)
+
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Visualize GLCM as a heatmap
+plt.figure(figsize=(12, 8))
+
+sns.heatmap(
+    glcm,
+    annot=True,
+    fmt=".2f",
+    cmap="Blues",
+    xticklabels=range(16),
+    yticklabels=range(16),
+    square=True,
+    cbar=True
+)
+
+plt.title("Gray-Level Co-occurrence Matrix (GLCM)")
+plt.xlabel("Gray Level j")
+plt.ylabel("Gray Level i")
+plt.tight_layout()
+plt.show()

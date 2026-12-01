@@ -14,7 +14,7 @@ def collect_sift_descriptors(images, max_descriptors=200):
                 len(descriptors),
                 max_descriptors,
                 replace=False
-            )
+            )# todo: add seed for randomness
             descriptors = descriptors[indices]
 
         all_descriptors.append(descriptors)
@@ -23,7 +23,7 @@ def collect_sift_descriptors(images, max_descriptors=200):
     return all_descriptors
 
 def sample_descriptors(descriptors, sample_size=100000):
- indices = np.random.choice(len(descriptors), sample_size, replace=False)
+ indices = np.random.choice(len(descriptors), sample_size, replace=False) #todo: add seed for randomness
  sampled_descriptors = descriptors[indices]
  return sampled_descriptors
 
@@ -165,4 +165,48 @@ if __name__ == "__main__":
         np.save(
             f"data/features/bovw_{k}_test_labels.npy",
             y_test.to_numpy()
+        )   
+            # Visualize K-Means clusters using PCA
+    import matplotlib.pyplot as plt
+    from sklearn.decomposition import PCA
+
+    for k in [100, 200, 500]:
+
+        # Load vocabulary
+        vocabulary = np.load(f"data/features/bovw_{k}_vocabulary.npy")
+
+        # Reduce descriptors and cluster centers to 2D
+        pca = PCA(n_components=2, random_state=42)
+        reduced_descriptors = pca.fit_transform(sampled_descriptors)
+        reduced_centers = pca.transform(vocabulary)
+
+        # Plot
+        plt.figure(figsize=(12, 8))
+
+        plt.scatter(
+            reduced_descriptors[:, 0],
+            reduced_descriptors[:, 1],
+            s=5,
+            alpha=0.15,
+            label="SIFT Descriptors"
         )
+
+        plt.scatter(
+            reduced_centers[:, 0],
+            reduced_centers[:, 1],
+            s=70,
+            marker="X",
+            edgecolors="black",
+            label="Cluster Centers"
+        )
+
+        plt.title(f"K-Means Clustering Visualization (K={k})")
+        plt.xlabel("PCA Component 1")
+        plt.ylabel("PCA Component 2")
+        plt.legend()
+        plt.grid(alpha=0.2)
+        plt.tight_layout()
+
+        plt.savefig(f"data/features/bovw_{k}_clusters.png", dpi=300)
+        plt.show()
+        plt.close()

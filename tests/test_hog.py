@@ -40,3 +40,28 @@ pooled_features = pooled_hog_features(image)
 print("\n--- Pooled HOG ---")
 print("Feature vector shape:", pooled_features.shape)
 print("Feature count:", len(pooled_features))
+#print("Feature values:", pooled_features)
+
+import matplotlib.pyplot as plt
+
+# Visualize original image and pooled HOG features
+fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+
+# Original image
+axes[0].imshow(image)
+axes[0].set_title("Original Image (64x64)")
+axes[0].axis("off")
+
+# Pooled HOG features
+axes[1].bar(
+    range(len(pooled_features)),
+    pooled_features,
+    width=0.8
+)
+axes[1].set_title("Pooled HOG Features")
+axes[1].set_xlabel("Feature Index")
+axes[1].set_ylabel("Feature Value")
+axes[1].grid(axis="y", alpha=0.3)
+
+plt.tight_layout()
+plt.show()
