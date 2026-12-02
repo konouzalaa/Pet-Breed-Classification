@@ -35,7 +35,7 @@ def calculate_feature_histogram(channel, bins,value_range):
     histogram = np.histogram(channel, bins=bins, range=value_range)[0]
     return histogram
 
-def calculate_colour_histograms(image):
+def calculate_colour_histograms(image, rgb_bins, hue_bins):
 
     hsv_image = cv2.cvtColor(image, cv2.COLOR_RGB2HSV)
 
@@ -44,19 +44,19 @@ def calculate_colour_histograms(image):
 
     histograms = []
     for channel in rgb_channels:
-      histogram = calculate_feature_histogram(channel, 16, (0, 256))
+      histogram = calculate_feature_histogram(channel, rgb_bins, (0, 256))
       histogram = histogram / channel.size  # Normalize the histogram
       histograms.extend(histogram)
 
-    hue_histogram = calculate_feature_histogram(hue_channel, 16, (0, 180))
+    hue_histogram = calculate_feature_histogram(hue_channel, hue_bins, (0, 180))
     hue_histogram = hue_histogram / hue_channel.size  # Normalize the histogram
     histograms.extend(hue_histogram)
     return histograms
 
-def colour_features(image):
+def colour_features(image, rgb_bins=16, hue_bins=16):
 
     statistics = calculate_statistics(image)
-    histograms = calculate_colour_histograms(image)
+    histograms = calculate_colour_histograms(image, rgb_bins, hue_bins)
 
     features = statistics + histograms
 

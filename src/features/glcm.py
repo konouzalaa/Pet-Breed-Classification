@@ -1,3 +1,5 @@
+from turtle import distance
+
 import numpy as np
 import cv2
 
@@ -5,7 +7,7 @@ def calculate_glcm(image, distance=1, angle=0, levels=16):
     gray = cv2.cvtColor(image, cv2.COLOR_RGB2GRAY)
     quantized = ( gray.astype(np.int32) * levels) // 256  # Reduce intensity values to the selected number of gray levels
     offsets = {0: (0, 1),45: (-1, 1), 90: (-1, 0),135: (-1, -1) } # Define pixel offsets for each angle
-    dy, dx = distance * offsets[angle]
+    dy, dx = np.array(offsets[angle]) * distance    
     height, width = quantized.shape
     # Determine valid pixel regions without wrapping around image borders
     if dy >= 0:
@@ -95,14 +97,27 @@ def calculate_glcm_statistics(glcm):
     )
     return [contrast,homogeneity,energy,correlation,entropy]
 
-def glcm_features(image, distances=None):
+def glcm_features(image, distances=None, angles=None):
+
     if distances is None:
         distances = [1]
-    angles = [0, 45, 90, 135]
+
+    if angles is None:
+        angles = [0, 45, 90, 135]
+
     features = []
+
     for distance in distances:
         for angle in angles:
-            glcm = calculate_glcm(image, distance=distance, angle=angle, levels=16)
+
+            glcm = calculate_glcm(
+                image,
+                distance=distance,
+                angle=angle,
+                levels=16
+            )
+
             statistics = calculate_glcm_statistics(glcm)
             features.extend(statistics)
+
     return np.array(features, dtype=np.float64)

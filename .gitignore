@@ -16,6 +16,7 @@ __pycache__/
 
 # Raw dataset
 data/raw/
+*.gz
 
 # Temporary files and logs
 *.tmp
@@ -26,3 +27,4 @@ data/raw/
 Thumbs.db
 
 .env
+

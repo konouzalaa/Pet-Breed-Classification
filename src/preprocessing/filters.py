@@ -1,6 +1,6 @@
 import numpy as np
 
-def mean_filter(image, kernel_size):
+def mean_filter(image, kernel_size=3):
     padding = kernel_size // 2  # Calculate the padding needed
 
     if image.ndim == 2:
@@ -47,7 +47,7 @@ def gaussian_filter(image):
     return filtered_image 
 
 
-def median_filter(image, kernel_size):
+def median_filter(image, kernel_size=3):
     padding = kernel_size // 2  # Calculate the padding needed
     if image.ndim == 2:
         padded_image = np.pad(image, padding, mode='constant')  # Add zero padding to a grayscale image
