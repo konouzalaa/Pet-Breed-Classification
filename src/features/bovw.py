@@ -2,6 +2,9 @@ import numpy as np
 import cv2
 import os
 from src.features.sift import extract_sift_features
+import torch
+
+
 
 def collect_sift_descriptors(images, max_descriptors=200):
     all_descriptors = []
@@ -31,8 +34,12 @@ def build_vocabulary(sampled_descriptors, num_clusters=100):
    sampled_descriptors = np.float32(sampled_descriptors) # to guarantee it's float32 which compatiable numpy
    criteria = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 100, 0.2)
    flags = cv2.KMEANS_PP_CENTERS 
+
+   RANDOM_SEED = 42  # Set a random seed for reproducibility
+   cv2.setRNGSeed(RANDOM_SEED)
+
    compactness, labels, centers = cv2.kmeans(
-    sampled_descriptors,
+    sampled_descriptors.astype(np.float32),
     num_clusters,
     None,
     criteria,
@@ -40,11 +47,37 @@ def build_vocabulary(sampled_descriptors, num_clusters=100):
     flags)
    return centers
 
-def assign_visual_words(descriptors, vocabulary):
- differences = descriptors[:, np.newaxis, :] - vocabulary[np.newaxis, :, :]
- distances = np.sqrt(np.sum(differences ** 2, axis=2)) #euclidean distance
- visual_word_indices = np.argmin(distances, axis=1)
- return visual_word_indices
+def assign_visual_words(descriptors, vocabulary, batch_size=8192, device=None):
+    if device is None:
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        
+    if len(descriptors) == 0:
+        return np.empty(0, dtype=np.int64)
+
+    descriptors = torch.as_tensor(
+        descriptors, dtype=torch.float32, device=device
+    )
+    vocabulary = torch.as_tensor(
+        vocabulary, dtype=torch.float32, device=device
+    )
+
+    vocabulary_norms = (vocabulary ** 2).sum(dim=1)
+
+    word_assignments = []
+
+    for start in range(0, len(descriptors), batch_size):
+        batch = descriptors[start:start + batch_size]
+
+        distances = (
+            (batch ** 2).sum(dim=1, keepdim=True)
+            + vocabulary_norms.unsqueeze(0)
+            - 2 * batch @ vocabulary.T
+        )
+
+        nearest_words = distances.argmin(dim=1)
+        word_assignments.append(nearest_words.cpu())
+
+    return torch.cat(word_assignments).numpy()
 
 def create_bovw_histogram(descriptors, vocabulary):
 
