@@ -74,7 +74,7 @@ def calculate_uniform_lbp(image, P=8, R=1):
 
     uniform_image = mapping[lbp_image]
 
-    return uniform_image
+    return uniform_image.astype(np.uint8)
 
 
 def calculate_lbp_histogram(region, num_bins=59):
