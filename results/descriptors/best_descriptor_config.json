@@ -1,0 +1,102 @@
+{
+    "best_accuracy": {
+        "preprocessing": {
+            "filtering": "median",
+            "contrast": "none",
+            "normalization": true,
+            "resolution": [
+                96,
+                96
+            ],
+            "hog_type": "pooled",
+            "knn_k": 1,
+            "distance_metric": "euclidean"
+        },
+        "descriptors": {
+            "colour": {
+                "hue_bins": 8,
+                "rgb_bins": 8
+            },
+            "lbp": {
+                "grid": [
+                    2,
+                    2
+                ],
+                "pr": [
+                    8,
+                    1
+                ]
+            },
+            "glcm": {
+                "angles": [
+                    135
+                ],
+                "distances": [
+                    1,
+                    2,
+                    3,
+                    4
+                ]
+            },
+            "hog": {
+                "bins": 6,
+                "block": null,
+                "cell": 16,
+                "pool": 2
+            }
+        },
+        "knn_k": 1,
+        "val_accuracy": 0.18885869565217392,
+        "feature_count": 425,
+        "est_ms_per_image": 40.06749899996066
+    },
+    "recommended": {
+        "preprocessing": {
+            "filtering": "median",
+            "contrast": "none",
+            "normalization": true,
+            "resolution": [
+                96,
+                96
+            ],
+            "hog_type": "pooled",
+            "knn_k": 1,
+            "distance_metric": "euclidean"
+        },
+        "descriptors": {
+            "colour": {
+                "hue_bins": 8,
+                "rgb_bins": 8
+            },
+            "lbp": {
+                "grid": [
+                    2,
+                    2
+                ],
+                "pr": [
+                    8,
+                    1
+                ]
+            },
+            "glcm": {
+                "angles": [
+                    90
+                ],
+                "distances": [
+                    3
+                ]
+            },
+            "hog": {
+                "bins": 9,
+                "block": null,
+                "cell": 24,
+                "pool": 2
+            }
+        },
+        "knn_k": 1,
+        "val_accuracy": 0.18070652173913043,
+        "feature_count": 392,
+        "est_ms_per_image": 39.40138499998284
+    },
+    "selection_rule": "cheapest within 1.0 standard error(s) of best accuracy"
+}
