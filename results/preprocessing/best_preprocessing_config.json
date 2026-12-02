@@ -1,0 +1,12 @@
+{
+    "filtering": "median",
+    "contrast": "none",
+    "normalization": true,
+    "resolution": [
+        96,
+        96
+    ],
+    "hog_type": "pooled",
+    "knn_k": 1,
+    "distance_metric": "euclidean"
+}
