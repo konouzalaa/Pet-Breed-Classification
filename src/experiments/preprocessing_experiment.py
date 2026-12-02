@@ -8,6 +8,7 @@ from joblib import Parallel, delayed
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import accuracy_score
 from tqdm import tqdm
+from itertools import product
 
 from src.data.load_dataset import load_split
 from src.preprocessing.filters import (
@@ -381,35 +382,31 @@ def run_experiment():
     print(f"N_JOBS={N_JOBS}, chunk={CHUNK_SIZE}, kNN batch={KNN_BATCH}")
     print(f"Train: {len(train_images)} images | Val: {len(val_images)} images")
 
-    # One-factor-at-a-time configurations
-    experiments = {
-        "filtering": [
-            {**BASELINE, "filtering": "none"},
-            {**BASELINE, "filtering": "mean"},
-            {**BASELINE, "filtering": "gaussian"},
-            {**BASELINE, "filtering": "median"}
-        ],
-        "contrast": [
-            {**BASELINE, "contrast": "none"},
-            {**BASELINE, "contrast": "equalization"},
-            {**BASELINE, "contrast": "stretching"}
-        ],
-        "normalization": [
-            {**BASELINE, "normalization": False},
-            {**BASELINE, "normalization": True}
-        ],
-        "resolution": [
-            {**BASELINE, "resolution": (64, 64)},
-            {**BASELINE, "resolution": (96, 96)},
-            {**BASELINE, "resolution": (128, 128)}
-        ]
-    }
+        # Full factorial experiment: all possible combinations
+    experiments = list(product(
+        ["none", "mean", "gaussian", "median"],
+        ["none", "equalization", "stretching"],
+        [False, True],
+        [(64, 64), (96, 96), (128, 128)]
+    ))
 
-    # Unique configs to run (baseline is shared), +1 for the combined config
-    unique_keys = {config_key(c) for group in experiments.values() for c in group}
-    total_configs = len(unique_keys) + 1
+    all_configs = [
+        {
+            "filtering": filtering,
+            "contrast": contrast,
+            "normalization": normalization,
+            "resolution": resolution
+        }
+        for filtering, contrast, normalization, resolution in experiments
+    ]
 
+    total_configs = len(all_configs)
+
+    print(f"\nTotal configurations: {total_configs}")
+
+    # Load previously completed configurations
     results_cache, results = load_previous_results()
+
     run_counter = {"done": len(results_cache)}
     experiment_start = time.perf_counter()
 
@@ -419,77 +416,71 @@ def run_experiment():
         if key not in results_cache:
             run_counter["done"] += 1
             elapsed = time.perf_counter() - experiment_start
+
             print(
                 f"\n[{run_counter['done']}/{total_configs}] "
-                f"(elapsed {elapsed / 60:.1f} min) Evaluating: {config}"
+                f"(elapsed {elapsed / 60:.1f} min) "
+                f"Evaluating: {config}"
             )
 
             result = evaluate_configuration(
-                train_images, y_train, val_images, y_val, config
+                train_images, y_train,
+                val_images, y_val,
+                config
             )
 
             results_cache[key] = result
             results.append(result)
 
-            # Save progress after every new configuration
+            # Save progress after every configuration
             pd.DataFrame(results).to_csv(RESULTS_CSV, index=False)
 
-            print(f"  Validation accuracy: {result['val_accuracy']:.4f}")
+            print(
+                f"  Validation accuracy: "
+                f"{result['val_accuracy']:.4f}"
+            )
+
         else:
             print(f"\nSkipping (already done): {config}")
 
         return results_cache[key]
 
-    # Run individual comparisons
-    best_settings = {}
+    # Evaluate every configuration
+    for config in all_configs:
+        evaluate(config)
 
-    for experiment_name, configurations in experiments.items():
-        print(f"\n\n===== {experiment_name.upper()} EXPERIMENT =====")
+    # Find the globally best configuration
+    best_result = max(results, key=lambda x: x["val_accuracy"])
 
-        experiment_results = []
-
-        for config in configurations:
-            result = evaluate(config)
-            experiment_results.append((config, result))
-
-        best_config, best_result = max(
-            experiment_results,
-            key=lambda item: item[1]["val_accuracy"]
+    best_config = {
+        "filtering": best_result["filtering"],
+        "contrast": best_result["contrast"],
+        "normalization": best_result["normalization"],
+        "resolution": tuple(
+            map(int, best_result["resolution"].split("x"))
         )
-
-        best_settings[experiment_name] = best_config
-
-        print(f"\nBest {experiment_name}: {best_config[experiment_name]}")
-        print(f"Validation accuracy: {best_result['val_accuracy']:.4f}")
-
-    # Combine individually selected settings
-    combined_config = {
-        "filtering": best_settings["filtering"]["filtering"],
-        "contrast": best_settings["contrast"]["contrast"],
-        "normalization": best_settings["normalization"]["normalization"],
-        "resolution": best_settings["resolution"]["resolution"]
     }
 
-    print("\n\n===== COMBINED CONFIGURATION =====")
-    print(combined_config)
+    print("\n===== BEST CONFIGURATION =====")
+    print(best_config)
+    print(f"Validation accuracy: {best_result['val_accuracy']:.4f}")
 
-    combined_result = evaluate(combined_config)
-
-    print(f"Combined validation accuracy: {combined_result['val_accuracy']:.4f}")
-
-    # Save selected configuration
+    # Save best configuration
     saved_config = {
-        **combined_config,
-        "resolution": list(combined_config["resolution"]),
+        **best_config,
+        "resolution": list(best_config["resolution"]),
         "hog_type": HOG_TYPE,
         "knn_k": KNN_K,
         "distance_metric": KNN_METRIC
     }
 
-    with open(os.path.join(RESULTS_DIR, "best_preprocessing_config.json"), "w") as file:
+    with open(
+        os.path.join(RESULTS_DIR, "best_preprocessing_config.json"), "w"
+    ) as file:
         json.dump(saved_config, file, indent=4)
 
     total = time.perf_counter() - experiment_start
+
     print(f"\nExperiment completed in {total / 60:.1f} min.")
     print(f"Results saved in: {RESULTS_DIR}")
 
