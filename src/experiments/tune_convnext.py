@@ -226,6 +226,7 @@ def run_trial(trial_number, config, train_dataset, val_dataset):
     return result
 
 
+
 def main():
     print("CONVNEXT-TINY RANDOM SEARCH")
     print(f"Device: {DEVICE}")
@@ -236,20 +237,40 @@ def main():
     train_dataset, val_dataset = get_datasets()
 
     trials = generate_trials()
-    results = []
 
+    progress_path = RESULTS_DIR / "trials_progress.json"
+
+    # Recover completed trials.
+    if progress_path.exists():
+        with open(progress_path, "r") as f:
+            results = json.load(f)
+    else:
+        results = []
+
+    completed_trials = {r["trial"] for r in results}
+
+    print(f"\nAlready completed: {sorted(completed_trials)}")
+
+    # Run only trials that have not completed.
     for trial_number, config in enumerate(trials, start=1):
+
+        if trial_number in completed_trials:
+            print(f"\nSkipping completed trial {trial_number}")
+            continue
+
         result = run_trial(
             trial_number,
             config,
             train_dataset,
             val_dataset,
         )
+
         results.append(result)
 
-        with open(RESULTS_DIR / "trials_progress.json", "w") as f:
+        with open(progress_path, "w") as f:
             json.dump(results, f, indent=4)
 
+    # Sort all completed trials.
     results.sort(
         key=lambda x: (
             x["best_val_accuracy"],
@@ -286,7 +307,6 @@ def main():
 
     print(f"\nResults: {csv_path}")
     print("Original ConvNeXt checkpoint was not modified.")
-
 
 if __name__ == "__main__":
     main()
