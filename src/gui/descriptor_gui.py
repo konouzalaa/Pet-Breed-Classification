@@ -38,7 +38,7 @@ MAX_SIDE = 256
 
 GLCM_ANGLES = [0, 45, 90, 135]
 GLCM_LEVELS = 16
-GLCM_DISTANCE = 1
+GLCM_DISTANCES = [1, 2, 3, 4]
 GLCM_STAT_NAMES = [
     "Contrast", "Homogeneity", "Energy", "Correlation", "Entropy"
 ]
@@ -183,18 +183,20 @@ def compute_descriptors(image):
     glcms = []
     stats = []
 
-    for angle in GLCM_ANGLES:
-        glcm = calculate_glcm(
-            small,
-            distance=GLCM_DISTANCE,
-            angle=angle,
-            levels=GLCM_LEVELS
-        )
-        glcms.append(glcm)
-        stats.append(calculate_glcm_statistics(glcm))
+    for distance in GLCM_DISTANCES:
+        for angle in GLCM_ANGLES:
+            glcm = calculate_glcm(
+                small,
+                distance=distance,
+                angle=angle,
+                levels=GLCM_LEVELS
+            )
+
+            glcms.append(glcm)
+            stats.append(calculate_glcm_statistics(glcm))
 
     result["glcms"] = glcms
-    result["glcm_stats"] = np.array(stats, dtype=np.float64)  # (4, 5)
+    result["glcm_stats"] = np.array(stats, dtype=np.float64)
     result["glcm_vector"] = result["glcm_stats"].flatten()
 
     # ---- Gradient / HOG ----
@@ -743,10 +745,15 @@ class VisionLab(QMainWindow):
         glcm_box = QGroupBox("GLCM STATISTICS")
         glcm_layout = QVBoxLayout(glcm_box)
 
-        self.glcm_table = QTableWidget(5, 5)
+        self.glcm_table = QTableWidget(
+            len(GLCM_DISTANCES) * len(GLCM_ANGLES) + 1, 5)        
         self.glcm_table.setHorizontalHeaderLabels(GLCM_STAT_NAMES)
         self.glcm_table.setVerticalHeaderLabels(
-            [f"{a}°" for a in GLCM_ANGLES] + ["Mean"]
+            [
+                f"d={distance}, {angle}°"
+                for distance in GLCM_DISTANCES
+                for angle in GLCM_ANGLES
+            ] + ["Mean"]
         )
         self.glcm_table.horizontalHeader().setSectionResizeMode(
             QHeaderView.ResizeMode.Stretch
@@ -1029,18 +1036,21 @@ class VisionLab(QMainWindow):
         stats = results["glcm_stats"]
         rows = np.vstack([stats, stats.mean(axis=0)])
 
-        for row in range(5):
+        for row in range(len(rows)):
             for column in range(5):
                 item = QTableWidgetItem(f"{rows[row, column]:.4f}")
                 item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
-                if row == 4:
+
+                if row == len(rows) - 1:
                     item.setForeground(Qt.GlobalColor.yellow)
+
                 self.glcm_table.setItem(row, column, item)
 
         self.glcm_info.setText(
-            f"GLCM feature count: {len(results['glcm_vector'])}  "
-            f"(4 angles × 5 statistics)\n"
-            f"Distance: {GLCM_DISTANCE}   |   Gray levels: {GLCM_LEVELS}"
+            f"GLCM feature count: {len(results['glcm_vector'])}\n"
+            f"Distances: {GLCM_DISTANCES}   |   "
+            f"Angles: {GLCM_ANGLES}\n"
+            f"Gray levels: {GLCM_LEVELS}"
         )
 
     def update_gradient_panel(self, results):
@@ -1288,6 +1298,54 @@ class VisionLab(QMainWindow):
         if not self.require_image(need_results=True):
             return
 
+        total = len(self.results["glcms"])
+
+        columns = 4
+        rows = int(np.ceil(total / columns))
+
+        dialog, figure = self.make_plot_dialog(
+            "GLCM Matrices",
+            1200,
+            max(700, rows * 300),
+            (12, rows * 3)
+        )
+
+        index = 0
+
+        for distance in GLCM_DISTANCES:
+            for angle in GLCM_ANGLES:
+
+                axis = figure.add_subplot(rows, columns, index + 1)
+
+                matrix = self.results["glcms"][index]
+                shown = axis.imshow(
+                    matrix,
+                    cmap="magma",
+                    origin="upper"
+                )
+
+                self.style_axis(
+                    axis,
+                    f"Distance {distance} | Angle {angle}°",
+                    "Gray level (neighbour)",
+                    "Gray level (reference)"
+                )
+
+                axis.grid(False)
+
+                colour_bar = figure.colorbar(
+                    shown, ax=axis, fraction=0.046
+                )
+                colour_bar.ax.tick_params(colors=MUTED)
+
+                index += 1
+
+        figure.tight_layout()
+        dialog.exec()
+
+        if not self.require_image(need_results=True):
+            return
+
         dialog, figure = self.make_plot_dialog(
             "GLCM Matrices", 1000, 780, (10, 8)
         )
@@ -1301,7 +1359,7 @@ class VisionLab(QMainWindow):
 
             self.style_axis(
                 axis,
-                f"Angle {angle}°  (distance {GLCM_DISTANCE})",
+                f"Angle {angle}°  (distance {GLCM_DISTANCES})",
                 "Gray level (neighbour)",
                 "Gray level (reference)"
             )

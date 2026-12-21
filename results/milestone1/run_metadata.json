@@ -1,0 +1,34 @@
+{
+  "split_sizes": {
+    "train": 2944,
+    "val": 736,
+    "test": 3669
+  },
+  "missing_feature_sets": [],
+  "feature_dims": {
+    "handcrafted": 547,
+    "backbone": 768,
+    "bovw": 200
+  },
+  "bovw_k_chosen_on_val_1nn": 200,
+  "all_knn_setting": {
+    "k": 15,
+    "metric": "cosine"
+  },
+  "mrmr_k_chosen_on_val": 100,
+  "mrmr_library": {
+    "package": "mrmr-selection",
+    "version": "0.2.6",
+    "relevance": "f",
+    "redundancy": "c",
+    "denominator": "mean",
+    "signature": "(X, y, K, relevance='f', redundancy='c', denominator='mean', cat_features=None, cat_encoding='leave_one_out', only_same_domain=False, return_scores=False, n_jobs=-1, show_progress=True)"
+  },
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "cpu_count": 20,
+    "python": "3.12.2"
+  },
+  "seeds": "none used: kNN and mRMR are deterministic on fixed splits"
+}
