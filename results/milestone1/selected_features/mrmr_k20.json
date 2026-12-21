@@ -1,0 +1,102 @@
+[
+  {
+    "index": 669,
+    "name": "ViT_embedding_122",
+    "method": "backbone"
+  },
+  {
+    "index": 945,
+    "name": "ViT_embedding_398",
+    "method": "backbone"
+  },
+  {
+    "index": 658,
+    "name": "ViT_embedding_111",
+    "method": "backbone"
+  },
+  {
+    "index": 634,
+    "name": "ViT_embedding_87",
+    "method": "backbone"
+  },
+  {
+    "index": 915,
+    "name": "ViT_embedding_368",
+    "method": "backbone"
+  },
+  {
+    "index": 765,
+    "name": "ViT_embedding_218",
+    "method": "backbone"
+  },
+  {
+    "index": 551,
+    "name": "ViT_embedding_4",
+    "method": "backbone"
+  },
+  {
+    "index": 772,
+    "name": "ViT_embedding_225",
+    "method": "backbone"
+  },
+  {
+    "index": 1205,
+    "name": "ViT_embedding_658",
+    "method": "backbone"
+  },
+  {
+    "index": 1186,
+    "name": "ViT_embedding_639",
+    "method": "backbone"
+  },
+  {
+    "index": 872,
+    "name": "ViT_embedding_325",
+    "method": "backbone"
+  },
+  {
+    "index": 1133,
+    "name": "ViT_embedding_586",
+    "method": "backbone"
+  },
+  {
+    "index": 1275,
+    "name": "ViT_embedding_728",
+    "method": "backbone"
+  },
+  {
+    "index": 1280,
+    "name": "ViT_embedding_733",
+    "method": "backbone"
+  },
+  {
+    "index": 789,
+    "name": "ViT_embedding_242",
+    "method": "backbone"
+  },
+  {
+    "index": 717,
+    "name": "ViT_embedding_170",
+    "method": "backbone"
+  },
+  {
+    "index": 581,
+    "name": "ViT_embedding_34",
+    "method": "backbone"
+  },
+  {
+    "index": 711,
+    "name": "ViT_embedding_164",
+    "method": "backbone"
+  },
+  {
+    "index": 1250,
+    "name": "ViT_embedding_703",
+    "method": "backbone"
+  },
+  {
+    "index": 807,
+    "name": "ViT_embedding_260",
+    "method": "backbone"
+  }
+]
