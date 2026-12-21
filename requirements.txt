@@ -11,6 +11,10 @@ timm==1.0.31
 pillow==13.0.0
 mrmr-selection==0.2.6
 
+#Instance Segmentation
+torchmetrics
+pycocotools
+
 # Visualization and GUI
 matplotlib==3.11.2
 PyQt6==6.9.1
