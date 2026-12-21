@@ -31,14 +31,5 @@ Thumbs.db
 # Model checkpoints
 *.pth
 
-# Training and experiment outputs
-results/classification/convnext_tuning/
-results/classification/*_history.csv
 
-# Generated ConvNeXt evaluation results
-results/classification/convnext_original_vs_tuned_val.csv
-results/classification/convnext_tuned_test_confusion_matrix.csv
-results/classification/convnext_tuned_test_results.csv
-results/classification/original_convnext_val_confusion_matrix.csv
-results/classification/tuned_convnext_val_confusion_matrix.csv
 
