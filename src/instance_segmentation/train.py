@@ -9,7 +9,7 @@ from torchmetrics.detection.mean_ap import MeanAveragePrecision
 from src.instance_segmentation.dataset import PetInstanceDataset
 from src.instance_segmentation.model import build_model
 
-MODEL_VARIANT = "pet_border"
+MODEL_VARIANT = "pet_only"
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -17,9 +17,9 @@ RESULTS_DIR = ROOT / "results" / "instance_segmentation"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 BATCH_SIZE = 2
-MAX_EPOCHS = 3 #5
+MAX_EPOCHS = 5
 PATIENCE = 2
-LEARNING_RATES = [0.0005]#, 0.001, 0.005]
+LEARNING_RATES = [0.0005, 0.001, 0.005]
 WEIGHT_DECAY = 0.0005
 NUM_WORKERS = 8
 PIN_MEMORY = True

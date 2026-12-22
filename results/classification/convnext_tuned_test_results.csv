@@ -1,0 +1,2 @@
+model,test_samples,test_loss,accuracy,macro_precision,macro_recall,macro_f1,inference_ms_per_image
+tuned_convnext_tiny,3669,0.8634276407295887,0.9354047424366312,0.9360345783833539,0.9352254820287784,0.9345802686890639,4.699441046597921

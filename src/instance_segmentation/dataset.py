@@ -68,7 +68,7 @@ class PetInstanceDataset(Dataset):
                     f"Unexpected trimap values: {stem}"
                 )
 
-            if not np.any(trimap != 2):
+            if not np.any(trimap == 1):
                 invalid_samples.append(stem)
                 continue
 
