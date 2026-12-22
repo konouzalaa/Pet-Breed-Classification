@@ -6,6 +6,7 @@ import random
 import time
 from pathlib import Path
 
+import numpy as np
 import torch
 import torch.nn as nn
 from torch.optim import AdamW, SGD
@@ -20,23 +21,52 @@ from src.models.dataset import get_datasets
 # --------------------------------------------------
 
 SEED = 42
-N_TRIALS = 5
+
+N_TRIALS = 17
 SEARCH_EPOCHS = 2
-FINAL_EPOCHS = 5
+
+NUM_WORKERS = 4
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 RESULTS_DIR = Path("results/classification/convnext_tuning")
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
-random.seed(SEED)
-torch.manual_seed(SEED)
 
-if torch.cuda.is_available():
-    torch.cuda.manual_seed_all(SEED)
+# --------------------------------------------------
+# REPRODUCIBILITY
+# --------------------------------------------------
+
+def set_seed(seed):
+    random.seed(seed)
+    np.random.seed(seed)
+
+    torch.manual_seed(seed)
+
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed(seed)
+        torch.cuda.manual_seed_all(seed)
+
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
+
+    torch.use_deterministic_algorithms(
+        True,
+        warn_only=True
+    )
 
 
-# Five hyperparameters are searched.
+def seed_worker(worker_id):
+    worker_seed = torch.initial_seed() % (2**32)
+
+    random.seed(worker_seed)
+    np.random.seed(worker_seed)
+
+
+# --------------------------------------------------
+# HYPERPARAMETER SEARCH SPACE
+# --------------------------------------------------
+
 SEARCH_SPACE = {
     "learning_rate": [3e-5, 1e-4, 3e-4],
     "weight_decay": [1e-5, 1e-4, 1e-3],
@@ -46,14 +76,83 @@ SEARCH_SPACE = {
 }
 
 
-def generate_trials():
+# --------------------------------------------------
+# TRIAL CONFIGURATION MANAGEMENT
+# --------------------------------------------------
+
+def load_or_generate_trials():
+
+    trials_path = RESULTS_DIR / "trials_config.json"
+
     keys = list(SEARCH_SPACE.keys())
 
     combinations = list(itertools.product(
         *[SEARCH_SPACE[key] for key in keys]
     ))
 
-    selected = random.sample(combinations, N_TRIALS)
+    if trials_path.exists():
+
+        with open(trials_path, "r") as f:
+            trials = json.load(f)
+
+        existing = {
+            tuple(trial[key] for key in keys)
+            for trial in trials
+        }
+
+        if len(trials) < N_TRIALS:
+
+            remaining = [
+                config for config in combinations
+                if config not in existing
+            ]
+
+            random.seed(SEED + len(trials))
+
+            additional = random.sample(
+                remaining,
+                min(N_TRIALS - len(trials), len(remaining))
+            )
+
+            for config in additional:
+                trials.append(dict(zip(keys, config)))
+
+            with open(trials_path, "w") as f:
+                json.dump(trials, f, indent=4)
+
+            print(f"Added {len(additional)} new trials.")
+
+        elif len(trials) > N_TRIALS:
+
+            print(
+                f"Using the first {N_TRIALS} of "
+                f"{len(trials)} saved configurations."
+            )
+
+        return trials[:N_TRIALS]
+
+    trials = generate_trials()
+
+    with open(trials_path, "w") as f:
+        json.dump(trials, f, indent=4)
+
+    return trials
+
+
+def generate_trials():
+
+    keys = list(SEARCH_SPACE.keys())
+
+    combinations = list(itertools.product(
+        *[SEARCH_SPACE[key] for key in keys]
+    ))
+
+    random.seed(SEED)
+
+    selected = random.sample(
+        combinations,
+        min(N_TRIALS, len(combinations))
+    )
 
     return [
         dict(zip(keys, values))
@@ -61,8 +160,14 @@ def generate_trials():
     ]
 
 
+# --------------------------------------------------
+# OPTIMIZER
+# --------------------------------------------------
+
 def make_optimizer(model, config):
+
     if config["optimizer"] == "AdamW":
+
         return AdamW(
             model.parameters(),
             lr=config["learning_rate"],
@@ -77,7 +182,12 @@ def make_optimizer(model, config):
     )
 
 
+# --------------------------------------------------
+# TRAINING / VALIDATION
+# --------------------------------------------------
+
 def run_epoch(model, loader, criterion, optimizer=None):
+
     training = optimizer is not None
 
     if training:
@@ -89,17 +199,24 @@ def run_epoch(model, loader, criterion, optimizer=None):
     total_correct = 0
     total_samples = 0
 
-    context = torch.enable_grad() if training else torch.no_grad()
+    context = (
+        torch.enable_grad()
+        if training
+        else torch.no_grad()
+    )
 
     with context:
+
         for images, labels in loader:
-            images = images.to(DEVICE)
-            labels = labels.to(DEVICE)
+
+            images = images.to(DEVICE, non_blocking=True)
+            labels = labels.to(DEVICE, non_blocking=True)
 
             if training:
                 optimizer.zero_grad()
 
             outputs = model(images)
+
             loss = criterion(outputs, labels)
 
             if training:
@@ -109,6 +226,7 @@ def run_epoch(model, loader, criterion, optimizer=None):
             batch_size = labels.size(0)
 
             total_loss += loss.item() * batch_size
+
             total_correct += (
                 outputs.argmax(dim=1) == labels
             ).sum().item()
@@ -121,24 +239,46 @@ def run_epoch(model, loader, criterion, optimizer=None):
     )
 
 
-def run_trial(trial_number, config, train_dataset, val_dataset):
+# --------------------------------------------------
+# SINGLE TRIAL
+# --------------------------------------------------
+
+def run_trial(
+    trial_number,
+    config,
+    train_dataset,
+    val_dataset
+):
+
+    trial_seed = SEED + trial_number
+
+    # Independent, reproducible seed for each trial.
+    set_seed(trial_seed)
+
     print("\n" + "=" * 65)
     print(f"TRIAL {trial_number}/{N_TRIALS}")
+    print(f"Seed: {trial_seed}")
     print(config)
     print("=" * 65)
+
+    # Dedicated DataLoader generator.
+    generator = torch.Generator()
+    generator.manual_seed(trial_seed)
 
     train_loader = DataLoader(
         train_dataset,
         batch_size=config["batch_size"],
         shuffle=True,
-        num_workers=0,
+        num_workers=NUM_WORKERS,
+        worker_init_fn=seed_worker,
+        generator=generator,
     )
 
     val_loader = DataLoader(
         val_dataset,
         batch_size=config["batch_size"],
         shuffle=False,
-        num_workers=0,
+        num_workers=NUM_WORKERS,
     )
 
     model = build_convnext_tiny(
@@ -158,19 +298,27 @@ def run_trial(trial_number, config, train_dataset, val_dataset):
 
     history = []
 
-    checkpoint_path = RESULTS_DIR / f"trial_{trial_number}_best.pth"
+    checkpoint_path = (
+        RESULTS_DIR / f"trial_{trial_number}_best.pth"
+    )
 
     start_time = time.time()
 
     for epoch in range(1, SEARCH_EPOCHS + 1):
+
         epoch_start = time.time()
 
         train_loss, train_accuracy = run_epoch(
-            model, train_loader, criterion, optimizer
+            model,
+            train_loader,
+            criterion,
+            optimizer,
         )
 
         val_loss, val_accuracy = run_epoch(
-            model, val_loader, criterion
+            model,
+            val_loader,
+            criterion,
         )
 
         epoch_time = time.time() - epoch_start
@@ -193,16 +341,21 @@ def run_trial(trial_number, config, train_dataset, val_dataset):
         )
 
         if val_loss < best_val_loss:
+
             best_val_loss = val_loss
             best_val_accuracy = val_accuracy
             best_epoch = epoch
 
-            torch.save(model.state_dict(), checkpoint_path)
+            torch.save(
+                model.state_dict(),
+                checkpoint_path
+            )
 
     total_time = time.time() - start_time
 
     result = {
         "trial": trial_number,
+        "seed": trial_seed,
         **config,
         "best_epoch": best_epoch,
         "best_val_loss": best_val_loss,
@@ -211,14 +364,24 @@ def run_trial(trial_number, config, train_dataset, val_dataset):
         "checkpoint": str(checkpoint_path),
     }
 
-    history_path = RESULTS_DIR / f"trial_{trial_number}_history.csv"
+    history_path = (
+        RESULTS_DIR / f"trial_{trial_number}_history.csv"
+    )
 
     with open(history_path, "w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=history[0].keys())
+
+        writer = csv.DictWriter(
+            f,
+            fieldnames=history[0].keys()
+        )
+
         writer.writeheader()
         writer.writerows(history)
 
-    del model, optimizer, train_loader, val_loader
+    del model
+    del optimizer
+    del train_loader
+    del val_loader
 
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
@@ -226,36 +389,58 @@ def run_trial(trial_number, config, train_dataset, val_dataset):
     return result
 
 
+# --------------------------------------------------
+# MAIN
+# --------------------------------------------------
 
 def main():
+
+    set_seed(SEED)
+
     print("CONVNEXT-TINY RANDOM SEARCH")
     print(f"Device: {DEVICE}")
+    print(f"Base seed: {SEED}")
     print(f"Trials: {N_TRIALS}")
     print(f"Epochs per trial: {SEARCH_EPOCHS}")
 
-    print("\nLoading existing TRAIN and VAL datasets...")
+    print("\nLoading TRAIN and VAL datasets...")
+
     train_dataset, val_dataset = get_datasets()
 
-    trials = generate_trials()
+    # Load existing configurations or append new ones.
+    trials = load_or_generate_trials()
+
+    print(f"\nTotal configured trials: {len(trials)}")
 
     progress_path = RESULTS_DIR / "trials_progress.json"
 
     # Recover completed trials.
     if progress_path.exists():
+
         with open(progress_path, "r") as f:
             results = json.load(f)
+
     else:
         results = []
 
-    completed_trials = {r["trial"] for r in results}
+    completed_trials = {
+        result["trial"]
+        for result in results
+    }
 
-    print(f"\nAlready completed: {sorted(completed_trials)}")
+    print(
+        f"\nAlready completed: "
+        f"{sorted(completed_trials)}"
+    )
 
-    # Run only trials that have not completed.
+    # Run only incomplete trials.
     for trial_number, config in enumerate(trials, start=1):
 
         if trial_number in completed_trials:
-            print(f"\nSkipping completed trial {trial_number}")
+
+            print(
+                f"\nSkipping completed trial {trial_number}"
+            )
             continue
 
         result = run_trial(
@@ -267,10 +452,11 @@ def main():
 
         results.append(result)
 
+        # Save progress after every completed trial.
         with open(progress_path, "w") as f:
             json.dump(results, f, indent=4)
 
-    # Sort all completed trials.
+    # Sort completed trials.
     results.sort(
         key=lambda x: (
             x["best_val_accuracy"],
@@ -279,23 +465,50 @@ def main():
         reverse=True,
     )
 
-    csv_path = RESULTS_DIR / "random_search_results.csv"
+    if not results:
+        print("No completed trials.")
+        return
+
+    # Save results CSV.
+    # Save results CSV.
+    csv_path = (
+        RESULTS_DIR / "random_search_results.csv"
+    )
+
+    # Collect all fields from every trial (supports older results).
+    fieldnames = list(dict.fromkeys(
+        key
+        for result in results
+        for key in result.keys()
+    ))
 
     with open(csv_path, "w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=results[0].keys())
+
+        writer = csv.DictWriter(
+            f,
+            fieldnames=fieldnames,
+            extrasaction="ignore",
+        )
+
         writer.writeheader()
         writer.writerows(results)
 
+    # Save best configuration.
     best = results[0]
 
-    with open(RESULTS_DIR / "best_config.json", "w") as f:
+    with open(
+        RESULTS_DIR / "best_config.json", "w"
+    ) as f:
+
         json.dump(best, f, indent=4)
 
+    # Summary.
     print("\n" + "=" * 65)
     print("RANDOM SEARCH COMPLETE")
     print("=" * 65)
 
     for result in results:
+
         print(
             f"Trial {result['trial']} | "
             f"Val Acc: {result['best_val_accuracy']:.4f} | "
@@ -307,6 +520,7 @@ def main():
 
     print(f"\nResults: {csv_path}")
     print("Original ConvNeXt checkpoint was not modified.")
+
 
 if __name__ == "__main__":
     main()

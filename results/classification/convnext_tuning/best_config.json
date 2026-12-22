@@ -1,0 +1,13 @@
+{
+    "trial": 2,
+    "learning_rate": 3e-05,
+    "weight_decay": 0.0001,
+    "batch_size": 4,
+    "optimizer": "AdamW",
+    "label_smoothing": 0.1,
+    "best_epoch": 2,
+    "best_val_loss": 0.8647961101454237,
+    "best_val_accuracy": 0.9497282608695652,
+    "training_time_minutes": 3.640760858853658,
+    "checkpoint": "results\\classification\\convnext_tuning\\trial_2_best.pth"
+}
