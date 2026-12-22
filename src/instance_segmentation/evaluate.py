@@ -12,7 +12,7 @@ from src.instance_segmentation.model import build_model
 
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS_DIR = ROOT / "results" / "instance_segmentation"
-CHECKPOINT_PATH = RESULTS_DIR / "maskrcnn_best.pth"
+CHECKPOINT_PATH = RESULTS_DIR / "maskrcnn_best_pet_only.pth"
 
 BATCH_SIZE = 2
 NUM_WORKERS = 0

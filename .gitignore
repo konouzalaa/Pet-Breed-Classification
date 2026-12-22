@@ -17,6 +17,8 @@ __pycache__/
 # Raw dataset
 data/raw/
 *.gz
+*.zip
+*.mp4
 
 # Temporary files and logs
 *.tmp

@@ -1,0 +1,2 @@
+trial,learning_rate,best_epoch,best_mask_map,checkpoint
+1,0.0005,3,0.8125395774841309,D:\Semester 7 (Fall 26-27)\Computer Vision (CSE482)\Project\Pet-Breed-Classification\results\instance_segmentation\maskrcnn_trial_1_best_pet_border.pth

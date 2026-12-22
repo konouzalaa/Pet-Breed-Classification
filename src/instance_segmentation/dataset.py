@@ -36,6 +36,7 @@ class PetInstanceDataset(Dataset):
             raise FileNotFoundError(split_file)
 
         self.samples = []
+        invalid_samples = []
 
         with open(split_file, "r") as file:
             entries = [
@@ -57,7 +58,30 @@ class PetInstanceDataset(Dataset):
             if not mask_path.exists():
                 raise FileNotFoundError(mask_path)
 
+            trimap = np.array(
+                Image.open(mask_path),
+                dtype=np.uint8
+            )
+
+            if not np.isin(trimap, [1, 2, 3]).all():
+                raise ValueError(
+                    f"Unexpected trimap values: {stem}"
+                )
+
+            if not np.any(trimap != 2):
+                invalid_samples.append(stem)
+                continue
+
             self.samples.append((image_path, mask_path))
+
+        print(
+            f"Loaded {len(self.samples)}/{len(entries)} "
+            f"{split} samples. "
+            f"Excluded {len(invalid_samples)} empty annotations."
+        )
+
+        if invalid_samples:
+            print("Excluded:", ", ".join(invalid_samples))
 
         print(
             f"Loaded {len(self.samples)} {split} instance samples."
@@ -105,6 +129,11 @@ class PetInstanceDataset(Dataset):
 
         # Pet = original values 1 and 3.
         # Background = original value 2.
+        # print(
+        #     f"\nImage: {image_path.name}"
+        #     f"\nOriginal annotation values: "
+        #     f"{np.unique(trimap, return_counts=True)}"
+        # )
         pet_mask = (trimap != 2).astype(np.uint8)
 
         mask = torch.from_numpy(pet_mask)

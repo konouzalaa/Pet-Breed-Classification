@@ -9,17 +9,20 @@ from torchmetrics.detection.mean_ap import MeanAveragePrecision
 from src.instance_segmentation.dataset import PetInstanceDataset
 from src.instance_segmentation.model import build_model
 
+MODEL_VARIANT = "pet_border"
+
 
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS_DIR = ROOT / "results" / "instance_segmentation"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 BATCH_SIZE = 2
-MAX_EPOCHS = 5
+MAX_EPOCHS = 3 #5
 PATIENCE = 2
-LEARNING_RATES = [0.0005, 0.001, 0.005]
+LEARNING_RATES = [0.0005]#, 0.001, 0.005]
 WEIGHT_DECAY = 0.0005
-NUM_WORKERS = 0
+NUM_WORKERS = 8
+PIN_MEMORY = True
 
 
 def collate_fn(batch):
@@ -43,6 +46,8 @@ def create_loaders():
         shuffle=True,
         num_workers=NUM_WORKERS,
         collate_fn=collate_fn,
+        pin_memory=True,
+        persistent_workers=NUM_WORKERS > 0,
     )
 
     val_loader = DataLoader(
@@ -51,6 +56,8 @@ def create_loaders():
         shuffle=False,
         num_workers=NUM_WORKERS,
         collate_fn=collate_fn,
+        pin_memory=True,
+        persistent_workers=NUM_WORKERS > 0,
     )
 
     return train_loader, val_loader
@@ -64,8 +71,18 @@ def validate(model, loader, device):
     mask_metric = MeanAveragePrecision(iou_type="segm")
 
     for images, targets in loader:
-        images = [image.to(device) for image in images]
-        targets = move_targets_to_device(targets, device)
+        images = [
+            image.to(device, non_blocking=True)
+            for image in images
+        ]
+
+        targets = [
+            {
+                key: value.to(device, non_blocking=True)
+                for key, value in target.items()
+            }
+            for target in targets
+        ]
 
         outputs = model(images)
 
@@ -127,7 +144,8 @@ def validate(model, loader, device):
 
 def train_one_epoch(model, loader, optimizer, device):
     model.train()
-    total_loss = 0.0
+    #total_loss = 0.0
+    total_loss = torch.zeros((), device=device)
 
     for batch_index, (images, targets) in enumerate(loader, start=1):
         images = [image.to(device) for image in images]
@@ -140,7 +158,9 @@ def train_one_epoch(model, loader, optimizer, device):
         loss.backward()
         optimizer.step()
 
-        total_loss += loss.item()
+        #total_loss += loss.item()
+        total_loss += loss.detach()
+
 
         if batch_index % 100 == 0:
             print(
@@ -148,7 +168,7 @@ def train_one_epoch(model, loader, optimizer, device):
                 f"Loss: {loss.item():.4f}"
             )
 
-    return total_loss / max(len(loader), 1)
+    return (total_loss / max(len(loader), 1)).item()
 
 
 def run_trial(trial_number, learning_rate, train_loader, val_loader, device):
@@ -174,7 +194,7 @@ def run_trial(trial_number, learning_rate, train_loader, val_loader, device):
     history = []
 
     checkpoint_path = (
-        RESULTS_DIR / f"maskrcnn_trial_{trial_number}_best.pth"
+        RESULTS_DIR / f"maskrcnn_trial_{trial_number}_best_{MODEL_VARIANT}.pth"
     )
 
     for epoch in range(1, MAX_EPOCHS + 1):
@@ -244,6 +264,9 @@ def main():
         "cuda" if torch.cuda.is_available() else "cpu"
     )
 
+    if torch.cuda.is_available():
+        torch.backends.cudnn.benchmark = True
+
     print("INSTANCE SEGMENTATION TRAINING")
     print("=" * 65)
     print("Device:", device)
@@ -280,11 +303,15 @@ def main():
         weights_only=False,
     )
 
-    final_checkpoint_path = RESULTS_DIR / "maskrcnn_best.pth"
+
+    final_checkpoint_path = (
+        RESULTS_DIR / f"maskrcnn_best_{MODEL_VARIANT}.pth"
+    )
+
     torch.save(best_checkpoint, final_checkpoint_path)
 
     # Save trial summary.
-    trial_csv = RESULTS_DIR / "tuning_results.csv"
+    trial_csv = RESULTS_DIR / f"tuning_results_{MODEL_VARIANT}.csv"
 
     with open(trial_csv, "w", newline="") as file:
         writer = csv.DictWriter(
@@ -306,7 +333,7 @@ def main():
             })
 
     # Save epoch history.
-    history_csv = RESULTS_DIR / "training_history.csv"
+    history_csv = RESULTS_DIR / f"training_history_{MODEL_VARIANT}.csv"
 
     history_fields = [
         "trial",
