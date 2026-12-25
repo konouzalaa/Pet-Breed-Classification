@@ -4,7 +4,7 @@
 
 This project studies image classification on the **Oxford-IIIT Pet Dataset** (37 cat and dog breeds). It builds a classical computer-vision pipeline, tunes preprocessing and handcrafted descriptors, and compares them with SIFT-based Bag of Visual Words (BoVW) and pretrained Vision Transformer (ViT) features using k-nearest neighbours (k-NN).
 
-The work progressed from dataset preparation and image processing to feature extraction, interactive descriptor visualization, parameter searches, and a unified Milestone 1 benchmark.
+The work progressed from dataset preparation and image processing to feature extraction, interactive descriptor visualization, parameter searches, and one unified classical benchmark.
 
 ## End-to-end workflow
 
@@ -253,7 +253,7 @@ flowchart LR
     V --> H[Normalized K-bin histogram]
 ```
 
-The resulting histogram is invariant to the order in which keypoints were detected, but does not retain their explicit image coordinates. Increasing \(K\) gives a finer visual vocabulary and a higher-dimensional histogram; the Milestone 1 benchmark compares all three saved vocabulary sizes.
+The resulting histogram is invariant to the order in which keypoints were detected, but does not retain their explicit image coordinates. Increasing \(K\) gives a finer visual vocabulary and a higher-dimensional histogram; the classical benchmark compares all three saved vocabulary sizes.
 
 ### Vision Transformer
 
@@ -390,7 +390,7 @@ F_{1,\mathrm{macro}}=\frac{1}{C}\sum_{c=1}^{C}
 \frac{2\,P_cR_c}{P_c+R_c}.
 \]
 
-## Milestone 1 results
+## Classical pipeline results
 
 The complete result set is under [`results/milestone1/`](results/milestone1/), with metadata, tables, selected-feature lists, validation plots, and test confusion matrices.
 
@@ -477,7 +477,7 @@ timeline
     Evaluation : k-NN classifier and feature matrices
     Exploration : Descriptor GUI
     Experiments : Preprocessing and descriptor searches
-    Milestone 1 : Unified feature benchmark and mRMR
+    Classical pipeline : Unified feature benchmark and mRMR
 ```
 
 ## Reproduction
@@ -491,5 +491,5 @@ python -m src.experiments.full_pipeline_experiment
 python -m src.gui.descriptor_gui
 ```
 
-The checked-in experiment outputs are the main record of selected settings and measured results. Selected preprocessing and descriptor configurations are saved under [`results/preprocessing/`](results/preprocessing/) and [`results/descriptors/`]; Milestone 1 tables and run metadata are under [`results/milestone1/`](results/milestone1/). For reproduction, use the dataset directory expected by [`src/data/load_dataset.py`](src/data/load_dataset.py), install the pinned packages, and run experiments from the repository root. Outputs may depend on the dataset files, library versions, and available hardware.
+The checked-in experiment outputs are the main record of selected settings and measured results. Selected preprocessing and descriptor configurations are saved under [`results/preprocessing/`](results/preprocessing/) and [`results/descriptors/`]; classical-pipeline tables and run metadata are under [`results/milestone1/`](results/milestone1/). For reproduction, use the dataset directory expected by [`src/data/load_dataset.py`](src/data/load_dataset.py), install the pinned packages, and run experiments from the repository root. Outputs may depend on the dataset files, library versions, and available hardware.
 

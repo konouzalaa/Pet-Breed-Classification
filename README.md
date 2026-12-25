@@ -1,110 +1,58 @@
-# Pet-Breed-Classification
+# Pet Breed Classification
 
-A complete computer-vision project for breed classification and pet segmentation on the Oxford-IIIT Pet Dataset.
+A complete computer-vision system for the Oxford-IIIT Pet Dataset: it studies 37 cat and dog breeds, compares handcrafted and learned representations, fine-tunes modern classifiers, predicts dense semantic masks and pet instances, and exposes the pipeline through a PyQt6 desktop application.
 
-The project has two milestones:
+- [Combined project report](https://github.com/konouzalaa/Pet-Breed-Classification/blob/main/report/combined_project_report.md)
+- [Combined project report PDF](https://github.com/konouzalaa/Pet-Breed-Classification/blob/main/report/combined_project_report.pdf)
+- [Classical-pipeline source report](https://github.com/konouzalaa/Pet-Breed-Classification/blob/main/report/milestone1.md)
+- [Advanced-model source report](https://github.com/konouzalaa/Pet-Breed-Classification/blob/main/report/milestone2.md)
+- [Source repository](https://github.com/konouzalaa/Pet-Breed-Classification)
 
-- **Milestone 1:** handcrafted descriptors, pretrained ViT features, Bag of Visual Words, mRMR feature selection, and NumPy nearest-neighbour classification.
-- **Milestone 2:** fine-tuned PyTorch classifiers, U-Net semantic segmentation, Mask R-CNN instance segmentation, and a PyQt6 desktop/video application.
+## End-to-End Pipeline
 
-The complete report is available at [`report/milestone2.md`](report/milestone2.md). The report contains the Milestone 1 summary, dataset protocol, architecture diagrams, equations, M2 tables, metrics, discussions, and GUI documentation.
-
----
-
-## Highlights
-
-- 37 cat and dog breeds
-- Fixed 2,944 / 736 / 3,669 TRAIN / VAL / TEST split
-- Scratch NumPy 1-NN and K-NN implementations
-- Colour, LBP, GLCM, HOG, pooled HOG, ViT, and BoVW feature representations
-- mRMR selection on concatenated features
-- ResNet-50, ViT-B/16, and ConvNeXt-Tiny fine-tuning
-- ResNet-34 U-Net semantic segmentation
-- COCO-pretrained Mask R-CNN instance segmentation
-- PyQt6 GUI for descriptors, segmentation, classification, and video inference
-
----
-
-## Best Saved Results
-
-| Task | Model | Main TEST result |
-|---|---|---|
-| Handcrafted and nearest-neighbour baseline | mRMR-100 + K-NN | 87.08% accuracy, 86.60% macro-F1 |
-| Frozen ViT representation | ViT-B/16 + K-NN | 89.89% accuracy, 89.62% macro-F1 |
-| Advanced breed classification | Tuned ConvNeXt-Tiny | 93.54% accuracy, 93.46% macro-F1 |
-| Semantic segmentation | U-Net + ResNet-34 | 78.05% mean IoU, 92.42% pixel accuracy |
-| Instance detection | Mask R-CNN | 97.30% box AP@0.50 |
-| Instance segmentation | Mask R-CNN | 92.35% mask AP@0.50 |
-
-The tuned ConvNeXt validation result was 94.97% accuracy. The unmodified TEST set was evaluated once after configuration selection.
-
----
-
-## Results at a Glance
-
-### Advanced classifier comparison
-
-<img src="results/milestone2/figures/classifier_comparison.png" width="700">
-
-ConvNeXt-Tiny achieved the strongest fine-tuned TEST result at **93.54% accuracy**. ResNet-50 remained competitive while using fewer parameters and less training time.
-
-### Semantic and instance segmentation
-
-<table>
-  <tr>
-    <td><img src="results/milestone2/figures/segmentation_results.png" width="430"></td>
-    <td><img src="results/milestone2/figures/maskrcnn_test_ap.png" width="430"></td>
-  </tr>
-</table>
-
-The U-Net achieved **78.05% TEST mean IoU** and **92.42% pixel accuracy**. Mask R-CNN achieved **97.30% box AP@0.50** and **92.35% mask AP@0.50**.
-
-### Accuracy versus cost
-
-<img src="results/milestone2/figures/accuracy_vs_cost_milestones.png" width="700">
-
-This summarizes the Milestone 1 K-NN and Milestone 2 classifier results by VAL accuracy and inference cost.
-
----
-
-## Repository Structure
-
-```text
-Pet-Breed-Classification/
-├── configs/                    Experiment configuration JSON files
-├── data/
-│   ├── raw/                    Oxford-IIIT Pet images and annotations
-│   ├── splits/                 train.txt, val.txt, test.txt
-│   └── features/               Cached NumPy feature matrices and dictionaries
-├── report/
-│   ├── milestone1.md           Milestone 1 report
-│   └── milestone2.md           Combined project/Milestone 2 report
-├── results/
-│   ├── milestone1/             M1 tables and figures
-│   ├── classification/         M2 classifier histories and checkpoints
-│   ├── segmentation/           U-Net history, checkpoints, and metrics
-│   ├── instance_segmentation/  Mask R-CNN results and predictions
-│   └── milestone2/figures/     Generated report visuals
-├── src/
-│   ├── classification/         Scratch 1-NN/K-NN and feature-selection code
-│   ├── data/                   Dataset loading and split generation
-│   ├── evaluation/             Metrics, confusion matrices, timing
-│   ├── experiments/            M1 pipeline and ConvNeXt tuning/training
-│   ├── features/               Handcrafted, SIFT/BoVW, and ViT extraction
-│   ├── gui/                    PyQt6 and video demonstration applications
-│   ├── instance_segmentation/  Mask R-CNN dataset, training, and evaluation
-│   ├── models/                 PyTorch classifier builders and training
-│   ├── preprocessing/          Filters, contrast, normalization, resizing
-│   ├── segmentation/           U-Net model, training, and evaluation
-│   └── visualization/          Report and parameter visual generators
-└── tests/                      Unit tests
+```mermaid
+flowchart LR
+    A[Oxford-IIIT Pet images] --> B[Fixed TRAIN / VAL / TEST splits]
+    B --> C[Preprocessing and descriptor search]
+    C --> D[Colour, LBP, GLCM, HOG]
+    B --> E[SIFT and Bag of Visual Words]
+    B --> F[Frozen pretrained ViT features]
+    D --> G[Standardization and feature combination]
+    E --> G
+    F --> G
+    G --> H[mRMR selection]
+    H --> I[Scratch NumPy k-NN]
+    B --> J[Fine-tuned ResNet-50 / ViT / ConvNeXt]
+    B --> K[U-Net trimap segmentation]
+    B --> L[Mask R-CNN instance segmentation]
+    J --> M[Breed classification]
+    L --> N[Pet box and mask]
+    N --> M
+    I --> O[Validation tables and plots]
+    M --> O
+    K --> O
+    L --> O
+    O --> P[PyQt6 GUI and video application]
 ```
 
----
+The project uses one leakage-controlled protocol throughout:
 
-## Dataset Setup
+1. Use fixed stratified TRAIN, VAL, and TEST manifests.
+2. Fit preprocessing, scaling, visual vocabularies, feature selection, and nearest-neighbour references only on TRAIN.
+3. Use VAL for configuration, hyperparameter, epoch, and model selection.
+4. Evaluate the final selected classifier and segmentation models once on TEST.
 
-Download the Oxford-IIIT Pet Dataset, including images and annotations, and place it under:
+## Dataset
+
+The Oxford-IIIT Pet Dataset contains 7,349 photographs across 37 cat and dog breeds. The fixed evaluation protocol uses:
+
+| Split | Images | Purpose |
+|---|---:|---|
+| TRAIN | 2,944 | Feature fitting and model training |
+| VAL | 736 | Hyperparameter, epoch, and model selection |
+| TEST | 3,669 | Final one-time evaluation |
+
+Place the downloaded dataset under `data/raw/oxford_iiit_pet/`:
 
 ```text
 data/raw/oxford_iiit_pet/
@@ -115,25 +63,15 @@ data/raw/oxford_iiit_pet/
     └── trimaps/
 ```
 
-Generate the fixed TRAIN/VAL/TEST manifests:
+Generate the fixed manifests:
 
 ```powershell
 python -m src.data.split_dataset
 ```
 
-This creates:
+## Environment
 
-- `data/splits/train.txt`
-- `data/splits/val.txt`
-- `data/splits/test.txt`
-
-The split uses a fixed random state and stratifies by breed.
-
----
-
-## Environment Setup
-
-The project was developed with Python 3.12 on Windows. A CUDA-enabled PyTorch build is recommended for model training.
+Python 3.12 is recommended. A CUDA-enabled PyTorch build is recommended for training and inference.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -142,284 +80,306 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-If PowerShell script activation is blocked:
+If PowerShell blocks virtual-environment activation:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
 
-For a CPU-only environment, install a compatible CPU PyTorch build instead of the CUDA build. GPU use is selected automatically by the scripts when `torch.cuda.is_available()` is true.
+Run all commands below from the repository root.
 
----
+## Learning Strategies
 
-## How to Run
+### Preprocessing and handcrafted features
 
-Run commands from the repository root.
+- Full-factorial preprocessing search: filtering, contrast, normalization, and resolution.
+- Colour moments and histograms: 88 dimensions.
+- Uniform LBP with whole-image and regional histograms: 295 dimensions.
+- GLCM statistics across distance and angle settings: 20 dimensions.
+- Standard HOG: 1,764 dimensions.
+- Pooled HOG: 144 dimensions.
+- Combined handcrafted representation: 547 dimensions.
 
-### 1. Run Milestone 1
+The selected preprocessing setting was median filtering, no contrast transform, intensity normalization enabled, and 96×96 resolution. It reached 18.07% VAL accuracy in the fixed 1-NN preprocessing search.
 
-Generate or verify split manifests:
+### Traditional representations and nearest-neighbour classification
 
-```powershell
-python -m src.data.split_dataset
-```
+- SIFT and k-means Bag of Visual Words vocabularies with 100, 200, and 500 entries.
+- Frozen pretrained ViT-B/16 embeddings with 768 dimensions.
+- Scratch NumPy 1-NN and k-NN implementations.
+- Euclidean and cosine distance searches.
+- mRMR feature selection fitted on TRAIN and evaluated with \(k=20,50,100\).
 
-Run the unified Milestone 1 feature and K-NN pipeline:
+The frozen ViT representation was the strongest standalone traditional representation. The 100-feature mRMR combination reached 87.08% TEST accuracy and 86.60% TEST macro-F1.
 
-```powershell
-python -m src.experiments.full_pipeline_experiment
-```
+### Fine-tuned image classifiers
 
-The pipeline expects cached feature matrices in `data/features/` and writes results and tables to `results/milestone1/`.
+ResNet-50, ViT-B/16, and ConvNeXt-Tiny were fine-tuned on 224×224 images with shared augmentation and training settings. ConvNeXt-Tiny was selected as the strongest base model, then tuned with a random search over learning rate, weight decay, batch size, optimizer, and label smoothing.
 
-Run individual/resume-oriented M1 experiments if needed:
+### Segmentation and instance prediction
 
-```powershell
-python -m src.experiments.preprocessing_experiment
-python -m src.experiments.descriptor_experiment
-python -m src.experiments.profile_pipeline
-```
+- U-Net with a pretrained ResNet-34 encoder predicts pet, background, and border pixels at 256×256.
+- COCO-pretrained Mask R-CNN predicts pet boxes and binary pet masks.
+- Mask R-CNN detections are paired with tuned ConvNeXt-Tiny for breed classification.
+- Video processing uses eight-frame probability smoothing and resets the history when a detected box jumps between locations.
 
-Generate Milestone 1 parameter visuals:
+## Results
 
-```powershell
-python -m src.visualization.plot_preprocessing_parameters
-python -m src.visualization.plot_descriptor_parameters
-```
+| Task | Selected model or representation | TEST result |
+|---|---|---|
+| Handcrafted + nearest-neighbour baseline | mRMR-100 + k-NN | 87.08% accuracy, 86.60% macro-F1 |
+| Frozen pretrained representation | ViT-B/16 + k-NN | 89.89% accuracy, 89.62% macro-F1 |
+| Fine-tuned breed classification | Tuned ConvNeXt-Tiny | 93.54% accuracy, 93.46% macro-F1 |
+| Dense semantic segmentation | U-Net + ResNet-34 | 78.05% mean IoU, 92.42% pixel accuracy |
+| Pet instance detection | Mask R-CNN | 97.30% box AP@0.50 |
+| Pet instance segmentation | Mask R-CNN | 92.35% mask AP@0.50 |
 
-### 2. Train the three advanced classifiers
+Tuned ConvNeXt-Tiny reached 94.97% VAL accuracy during the search and 93.54% TEST accuracy after the selected fresh retraining configuration was evaluated.
 
-Train ResNet-50:
+### Traditional Representation and Nearest-Neighbour Results
 
-```powershell
-python -m src.models.train_classifiers --model resnet50
-```
+The classical representation experiments compared individual handcrafted descriptors, combined handcrafted features, Bag of Visual Words vocabularies, a frozen ViT-B/16 representation, and a concatenated feature set.
 
-Train ViT-B/16:
+| Representation | VAL k-NN accuracy | TEST k-NN accuracy | TEST macro-F1 | k-NN setting |
+|---|---:|---:|---:|---|
+| Colour | 13.18% | 5.48% | 5.54% | k=3, cosine |
+| LBP | 10.87% | 6.70% | 6.51% | k=5, Euclidean |
+| GLCM | 7.74% | 5.86% | 5.73% | k=5, cosine |
+| HOG | 13.99% | 9.48% | 9.19% | k=15, cosine |
+| Pooled HOG | 9.92% | 6.54% | 6.44% | k=3, cosine |
+| Combined handcrafted | 19.29% | 9.21% | 8.98% | k=5, cosine |
+| BoVW 100 | 14.81% | 9.35% | 9.13% | k=9, cosine |
+| BoVW 200 | 12.91% | 9.59% | 9.39% | k=9, cosine |
+| BoVW 500 | 13.45% | 10.41% | 9.89% | k=15, cosine |
+| Frozen ViT-B/16 | 90.49% | 89.89% | 89.62% | k=5, cosine |
+| Concatenated all features | 89.13% | 86.24% | 85.81% | k=15, cosine |
 
-```powershell
-python -m src.models.train_classifiers --model vit_b16
-```
+The frozen pretrained representation was the strongest standalone representation. Concatenating 1,515 handcrafted, BoVW, and ViT dimensions did not improve on ViT alone.
 
-Train ConvNeXt-Tiny:
+| ![Styled traditional k-NN VAL accuracy](results/milestone1/figures/val_accuracy_vs_K_styled.png) | ![Styled mRMR feature selection](results/milestone1/figures/mrmr_val_accuracy_vs_k_styled.png) |
+|---|---|
+| VAL accuracy across k-NN configurations | VAL accuracy versus selected mRMR features |
 
-```powershell
-python -m src.models.train_classifiers --model convnext_tiny
-```
+#### mRMR feature-selection results
 
-All three base runs use the shared augmentation, cross-entropy loss, AdamW configuration, epoch budget, batch size, and validation-loss early stopping implemented in `src/models/train_classifiers.py`.
+All saved mRMR selections selected backbone dimensions only; no handcrafted or BoVW feature was retained.
 
-Histories and checkpoints are saved under `results/classification/`.
+| Selected features | VAL accuracy | VAL macro-F1 | TEST accuracy | TEST macro-F1 |
+|---:|---:|---:|---:|---:|
+| 20 | 77.31% | 76.54% | 77.19% | 76.33% |
+| 50 | 86.14% | 85.89% | 84.68% | 83.99% |
+| 100 | 86.41% | 86.02% | 87.08% | 86.60% |
 
-### 3. Tune and retrain ConvNeXt-Tiny
+The 100-feature configuration was selected for the strongest TEST result and became the 87.08% handcrafted-plus-learned baseline in the results table.
 
-Run the random hyperparameter search:
+#### Preprocessing search
 
-```powershell
-python -m src.experiments.tune_convnext
-```
+The preprocessing search evaluated 72 filtering, contrast, normalization, and resolution configurations with a fixed handcrafted 1-NN pipeline.
 
-This writes trial configurations and histories to:
+| ![Styled preprocessing surface](results/preprocessing/plots/3d_surfaces_combined_transparent.png) | ![Styled descriptor family results](results/descriptors/plots/family_accuracy_vs_features.png) |
+|---|---|
+| Highest-validation preprocessing configurations | Best result by descriptor family |
 
-```text
-results/classification/convnext_tuning/
-```
+The selected configuration was median filtering, no contrast transform, intensity normalization enabled, and 96×96 resolution. It reached 18.07% VAL accuracy.
 
-Train ConvNeXt-Tiny again using the selected configuration:
+#### Descriptor parameter and cost analysis
 
-```powershell
-python -m src.experiments.train_tuned_convnext
-```
+| Descriptor accuracy versus feature count | Descriptor accuracy versus extraction cost |
+|---|---|
+| ![Descriptor accuracy versus feature count](results/descriptors/plots/family_accuracy_vs_features.png) | ![Descriptor accuracy versus cost](results/descriptors/plots/family_accuracy_vs_cost.png) |
 
-Evaluate the tuned checkpoint once on TEST:
+| Combined feature accuracy versus cost | Combined feature accuracy versus feature count |
+|---|---|
+| ![Combined descriptor accuracy versus cost](results/descriptors/plots/combined_accuracy_vs_cost.png) | ![Combined descriptor accuracy versus feature count](results/descriptors/plots/combined_accuracy_vs_features.png) |
 
-```powershell
-python -m src.evaluation.evaluate_final_test
-```
+#### Classical TEST confusion matrices
 
-This creates:
+| Frozen ViT-B/16 backbone | Combined handcrafted features |
+|---|---|
+| ![ViT k-NN confusion matrix](results/milestone1/figures/confusion_test_backbone.png) | ![Handcrafted k-NN confusion matrix](results/milestone1/figures/confusion_test_handcrafted_all.png) |
 
-- `results/classification/convnext_tuned_test_results.csv`
-- `results/classification/convnext_tuned_test_confusion_matrix.csv`
+| Concatenated learned and handcrafted features | BoVW 500 |
+|---|---|
+| ![ALL features confusion matrix](results/milestone1/figures/confusion_test_all.png) | ![BoVW 500 confusion matrix](results/milestone1/figures/confusion_test_bovw_500.png) |
 
-### 4. Train semantic segmentation
+### Classifier comparison
 
-Train U-Net with a pretrained ResNet-34 encoder:
+![Classifier comparison](results/milestone2/figures/classifier_comparison.png)
 
-```powershell
-python -m src.segmentation.train
-```
+ConvNeXt-Tiny produced the strongest breed-classification result. ResNet-50 remained competitive with fewer parameters and lower training cost.
 
-The default configuration uses 256×256 images and masks, nearest-neighbour mask resizing, pixel-wise cross-entropy, batch size 8, learning rate `1e-4`, and up to 10 epochs.
+### Segmentation and instance results
 
-Evaluate VAL and TEST:
+| Semantic segmentation | Mask R-CNN |
+|---|---|
+| ![Semantic results](results/milestone2/figures/segmentation_results.png) | ![Mask R-CNN AP](results/milestone2/figures/maskrcnn_test_ap.png) |
 
-```powershell
-python -m src.segmentation.evaluate --checkpoint results/segmentation/unet_resnet34_best.pth
-```
+U-Net reached 86.37% TEST IoU for the pet class, while Mask R-CNN achieved 67.53% mean per-image pet-mask IoU. These metrics use different protocols: dense pixel class evaluation versus detected-instance mask evaluation.
 
-Outputs are stored in `results/segmentation/evaluation/`.
+### Accuracy and cost
 
-Generate semantic predictions:
+![Accuracy versus cost](results/milestone2/figures/accuracy_vs_cost_milestones.png)
 
-```powershell
-python -m src.segmentation.predict --image "data/raw/oxford_iiit_pet/images/example.jpg" --checkpoint results/segmentation/unet_resnet34_best.pth
-```
+## GUI Screenshots
 
-### 5. Train and evaluate Mask R-CNN
+The desktop application combines descriptor inspection, segmentation, classification, and video prediction in one interface. Existing screenshots are stored under `report/gui/`.
 
-Train the COCO-pretrained pet-only Mask R-CNN:
+| Colour features | LBP and texture |
+|---|---|
+| ![Colour GUI](report/gui/colour.png) | ![LBP GUI](report/gui/lbp.png) |
 
-```powershell
-python -m src.instance_segmentation.train
-```
+| GLCM matrices | Gradient and HOG |
+|---|---|
+| ![GLCM GUI](report/gui/glcm.png) | ![Gradient GUI](report/gui/gradient.png) |
 
-Evaluate the saved TEST checkpoint:
+| Semantic segmentation | Breed classification |
+|---|---|
+| ![Segmentation GUI](report/gui/segment.png) | ![Classification GUI](report/gui/classify.png) |
 
-```powershell
-python -m src.instance_segmentation.evaluate
-```
+![Video inference GUI](report/gui/video.png)
 
-Outputs include box/mask AP metrics, per-image pet IoU, and compressed predicted masks in `results/instance_segmentation/`.
+The live application also uses saved segmentation, instance-segmentation, and tuned classification outputs for the SEGMENTATION, CLASSIFY, and VIDEO tabs.
 
-Generate a single-image instance-segmentation visualization:
+## Launch the Latest GUI
 
-```powershell
-python -m src.instance_segmentation.predict --image "data/raw/oxford_iiit_pet/images/example.jpg"
-```
-
-### 6. Launch the desktop GUI
+Install the requirements, ensure the saved checkpoints exist, and run from the repository root:
 
 ```powershell
 python -m src.gui.gui
 ```
 
-The GUI contains:
+The GUI provides six tabs:
 
-- **COLOUR:** RGB/HSV feature tables and histograms
-- **TEXTURE:** LBP and GLCM visualizations
-- **GRADIENT:** gradient magnitude, orientation, HOG, and pooled HOG
-- **SEGMENTATION:** U-Net pet/background/border prediction
-- **CLASSIFY:** Mask R-CNN detection plus ConvNeXt breed classification
-- **VIDEO:** live or recorded-video Mask R-CNN and ConvNeXt inference
+- **COLOUR**: RGB/HSV moments and histograms.
+- **TEXTURE**: LBP and GLCM visualizations.
+- **GRADIENT**: gradient magnitude, orientation, HOG glyphs, and pooled HOG.
+- **SEGMENTATION**: U-Net pet/background/border overlay and class coverage.
+- **CLASSIFY**: Mask R-CNN box/mask plus tuned ConvNeXt breed prediction.
+- **VIDEO**: webcam or recorded-video inference with smoothed predictions.
 
-The GUI loads checkpoints from `results/segmentation/`, `results/instance_segmentation/`, and `results/classification/`.
+The GUI loads:
 
-### 7. Run live or recorded video inference
+- `results/segmentation/unet_resnet34_best.pth`
+- `results/instance_segmentation/maskrcnn_best_pet_only.pth`
+- `results/classification/convnext_tiny_tuned_best.pth`
+- `results/classification/convnext_tuning/best_config.json`
 
-Webcam:
+For the standalone OpenCV video application:
 
 ```powershell
+# Webcam
 python -m src.gui.video_inference --source 0 --smooth 8
-```
 
-Recorded video:
-
-```powershell
+# Recorded video
 python -m src.gui.video_inference --source "data/videos/example.mp4" --smooth 8
-```
 
-Save an annotated video:
-
-```powershell
+# Save an annotated video
 python -m src.gui.video_inference --source "data/videos/example.mp4" --save "results/videos/annotated.mp4" --smooth 8
 ```
 
-Press `q` or `Esc` to stop the application.
+Press `q` or `Esc` to stop video processing.
 
-### 8. Generate report visuals
+## Running the Project
 
-Generate all Milestone 2 figures, including normalized confusion matrices, training curves, tuning plots, segmentation examples, and cost plots:
+Run the representation and nearest-neighbour pipeline:
+
+```powershell
+python -m src.experiments.full_pipeline_experiment
+```
+
+Train the fine-tuned classifiers:
+
+```powershell
+python -m src.models.train_classifiers --model resnet50
+python -m src.models.train_classifiers --model vit_b16
+python -m src.models.train_classifiers --model convnext_tiny
+```
+
+Tune and retrain ConvNeXt-Tiny:
+
+```powershell
+python -m src.experiments.tune_convnext
+python -m src.experiments.train_tuned_convnext
+python -m src.evaluation.evaluate_final_test
+```
+
+Train and evaluate semantic segmentation:
+
+```powershell
+python -m src.segmentation.train
+python -m src.segmentation.evaluate --checkpoint results/segmentation/unet_resnet34_best.pth
+```
+
+Train and evaluate Mask R-CNN:
+
+```powershell
+python -m src.instance_segmentation.train
+python -m src.instance_segmentation.evaluate
+```
+
+Generate report visuals:
 
 ```powershell
 python -m src.visualization.generate_milestone2_report
 python -m src.visualization.generate_semantic_predictions
 ```
 
-Visuals are written to `results/milestone2/figures/`.
+## Repository Structure
 
----
+```text
+Pet-Breed-Classification/
+├── configs/                    Experiment configuration JSON files
+├── data/
+│   ├── raw/                    Oxford-IIIT Pet data
+│   ├── splits/                 Fixed train/validation/test manifests
+│   └── features/               Cached NumPy feature matrices
+├── report/
+│   ├── combined_project_report.md
+│   ├── milestone1.md           Classical-pipeline source report
+│   ├── milestone2.md           Advanced-model source report
+│   └── gui/                    GUI screenshots
+├── results/
+│   ├── milestone1/             Classical tables and figures
+│   ├── classification/         Fine-tuned classifier outputs
+│   ├── segmentation/           U-Net history and checkpoints
+│   ├── instance_segmentation/  Mask R-CNN outputs
+│   └── milestone2/figures/     Generated report visuals
+├── src/
+│   ├── classification/         Scratch nearest-neighbour code
+│   ├── data/                   Dataset loading and splits
+│   ├── evaluation/             Metrics and TEST evaluation
+│   ├── experiments/            Search and training pipelines
+│   ├── features/               Handcrafted, BoVW, and ViT extraction
+│   ├── gui/                    PyQt6 and video applications
+│   ├── instance_segmentation/  Mask R-CNN pipeline
+│   ├── models/                 PyTorch classifiers
+│   ├── preprocessing/          Image preprocessing
+│   ├── segmentation/           U-Net pipeline
+│   └── visualization/          Report and parameter plots
+└── tests/                      Unit tests
+```
 
 ## Tests
-
-Run the complete test suite:
 
 ```powershell
 python -m pytest tests
 ```
 
-Run a smaller targeted check:
+Focused tests:
 
 ```powershell
 python -m pytest tests/test_colour.py tests/test_lbp.py tests/test_glcm.py tests/test_hog.py tests/test_knn.py
 ```
 
----
-
-## Method Summary
-
-### Milestone 1
-
-The M1 pipeline implements:
-
-- mean, Gaussian, median, histogram-equalization, contrast-stretching, and normalization preprocessing
-- 88-dimensional colour features
-- 295-dimensional uniform LBP features
-- 20-dimensional GLCM features
-- 1,764-dimensional standard HOG or 144-dimensional pooled HOG features
-- 768-dimensional frozen ViT-B/16 features
-- BoVW vocabularies of sizes 100, 200, and 500
-- mRMR feature selection with \(k=20,50,100\)
-- NumPy 1-NN and K-NN at \(k=3,5,9,15\)
-- Euclidean and cosine distance search on VAL
-
-### Milestone 2
-
-The M2 pipeline implements:
-
-- 224×224 fine-tuning of three pretrained breed classifiers
-- at most 17 saved ConvNeXt hyperparameter trials
-- 256×256 U-Net trimap segmentation
-- pet-only 256×256 Mask R-CNN targets
-- box and mask AP evaluation
-- semantic/instance pet-IoU comparison
-- desktop and live-video prediction
-
----
-
-## Important Paths
-
-| Artifact | Path |
-|---|---|
-| Split manifests | `data/splits/` |
-| Milestone 1 feature matrices | `data/features/` |
-| Milestone 1 results | `results/milestone1/` |
-| Base and tuned classifiers | `results/classification/` |
-| ConvNeXt tuning | `results/classification/convnext_tuning/` |
-| U-Net results | `results/segmentation/` |
-| Mask R-CNN results | `results/instance_segmentation/` |
-| M2 report visuals | `results/milestone2/figures/` |
-| Combined project report | `report/milestone2.md` |
-
----
-
 ## Reproducibility and Leakage Control
 
-- TRAIN-only preprocessing and feature fitting
-- TRAIN-only standardization, visual vocabulary, mRMR, and nearest-neighbour references
-- Fixed split manifests
-- TEST used only for final evaluation
-- Random-search and training seeds where recorded
-- Separate VAL hyperparameter/epoch selection and TEST evaluation
-- No tuning decisions based on TEST metrics
+- Fixed split manifests and breed labels.
+- Train-only scaling, visual vocabularies, mRMR selection, and nearest-neighbour references.
+- VAL used for hyperparameter and epoch selection.
+- TEST used only for final saved evaluation.
+- Model, tuning, and training artifacts kept in `results/`.
+- No TEST metrics were used to choose the represented configurations.
 
----
+## Full Report
 
-## Citation
-
-Dataset:
-
-```text
-Parkhi, V., Vedaldi, A., Zisserman, A., and Jawahar, C. V.,
-"Cats and Dogs," IEEE Conference on Computer Vision and Pattern Recognition, 2012.
-```
+The complete methodology, equations, architecture diagrams, tables, GUI workflow, and limitations are available in [the combined project report on GitHub](https://github.com/konouzalaa/Pet-Breed-Classification/blob/main/report/combined_project_report.md).

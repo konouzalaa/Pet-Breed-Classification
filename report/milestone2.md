@@ -1,10 +1,22 @@
-# Pet Breed Classification — Project Milestone 2 Report
+# Pet Breed Classification — Project Report
+
+##### Prepared by:
+
+- **Konouz Alaa Fekry** — `23P0189`
+- **Youssef Mohamed Ahmed Awad** — `23P0245`
+- **Omar Ali** - `23P0156`
+- **Yehia Mohamed Talaat** - `23P0197`
+- **Fadi Adel Albert** - `23P0198`
+
+**GitHub repository:** [konouzalaa/Pet-Breed-Classification](https://github.com/konouzalaa/Pet-Breed-Classification)
+
+---
 
 ## Executive Summary
 
-This project applies classical and deep computer-vision methods to the Oxford-IIIT Pet Dataset. Milestone 1 established a leakage-free feature and k-nearest-neighbour pipeline; Milestone 2 extended the system with fine-tuned neural classifiers, semantic trimap segmentation, instance segmentation, and a graphical/video demonstration interface.
+This project applies classical and deep computer-vision methods to the Oxford-IIIT Pet Dataset. It combines a leakage-free feature and k-nearest-neighbour pipeline with fine-tuned neural classifiers, semantic trimap segmentation, instance segmentation, and a graphical/video demonstration interface.
 
-The 37 breed classes were evaluated using fixed TRAIN, VAL, and TEST splits containing **2,944**, **736**, and **3,669** images respectively. In Milestone 1, the frozen ViT-B/16 backbone was the strongest standalone representation, reaching **90.49% VAL accuracy** and **89.89% TEST accuracy** with k-NN. In Milestone 2, the tuned ConvNeXt-Tiny classifier produced the best breed-classification result: **93.54% TEST accuracy** and **93.46% macro-F1**.
+The 37 breed classes were evaluated using fixed TRAIN, VAL, and TEST splits containing **2,944**, **736**, and **3,669** images respectively. The frozen ViT-B/16 backbone was the strongest standalone classical representation, reaching **90.49% VAL accuracy** and **89.89% TEST accuracy** with k-NN. The tuned ConvNeXt-Tiny classifier produced the best breed-classification result: **93.54% TEST accuracy** and **93.46% macro-F1**.
 
 The U-Net ResNet-34 semantic model achieved **0.7805 TEST mean IoU** and **92.42% TEST pixel accuracy**. Mask R-CNN reached **0.9730 box AP@0.50**, **0.5866 box AP@0.50:0.95**, **0.9235 mask AP@0.50**, and **0.3320 mask AP@0.50:0.95**. The semantic pet class achieved **0.8637 TEST IoU**, compared with **0.6753 mean per-image pet-mask IoU** for Mask R-CNN instance masks.
 
@@ -44,7 +56,7 @@ y(x,y)=
 ```mermaid
 flowchart LR
     A[Oxford-IIIT Pet Images] --> B[Fixed TRAIN / VAL / TEST splits]
-    B --> C[Milestone 1: Features and k-NN]
+    B --> C[Features and k-NN]
     B --> D[224 x 224 Breed Classification]
     B --> E[256 x 256 Trimaps]
     D --> F[ResNet-50 / ViT-B/16 / ConvNeXt-Tiny]
@@ -146,9 +158,9 @@ where \(b_i\) is a box, \(m_i\) is a binary mask, \(s_i\) is confidence, and \(c
 
 ---
 
-# Milestone 1 Summary
+# Classical Feature and Nearest-Neighbour Pipeline
 
-## 3. Milestone 1 Preprocessing
+## 3. Preprocessing Search
 
 The preprocessing experiment used a fixed handcrafted-feature branch and a scratch 1-NN classifier while varying:
 
@@ -169,7 +181,7 @@ I_\mathrm{median}(p)=\operatorname{median}_{q\in\mathcal N(p)}I(q).
 
 <img src="../results/preprocessing/plots/top_configurations.png" width="850">
 
-## 4. Milestone 1 Handcrafted Descriptors
+## 4. Handcrafted Descriptors
 
 ### 4.1 Colour statistics
 
@@ -230,11 +242,11 @@ flowchart LR
     H --> A
 ```
 
-## 5. Milestone 1 Pretrained and BoVW Representations
+## 5. Pretrained and BoVW Representations
 
 ### 5.1 Frozen ViT feature extraction
 
-Milestone 1 used a pretrained ViT-B/16 as a frozen 768-dimensional feature extractor. Images were resized to 224×224, normalized with ImageNet statistics, and passed through the network without training. The classification layer was removed.
+The classical pipeline used a pretrained ViT-B/16 as a frozen 768-dimensional feature extractor. Images were resized to 224×224, normalized with ImageNet statistics, and passed through the network without training. The classification layer was removed.
 
 | Property | Saved setting |
 |---|---|
@@ -254,7 +266,7 @@ h_i(w)=\frac1{|\mathcal D_i|}\sum_{d\in\mathcal D_i}\mathbf 1[\mathrm{NN}(d)=w],
 
 then L1 normalized. Vocabulary sizes 100, 200, and 500 were evaluated on VAL.
 
-## 6. Milestone 1 Feature Selection
+## 6. Feature Selection
 
 The repository used `mrmr-selection` 0.2.6 with relevance `F-statistic (f)`, redundancy `Cramér correlation (c)`, and the mean denominator. mRMR was fitted only on TRAIN and applied to the ALL feature matrix.
 
@@ -277,7 +289,7 @@ I(y;x_j)-\frac1{|S|}
 
 The selected values were all from the ViT backbone: 20, 50, or 100 backbone features as \(k\) increased. The chosen \(k=100\) configuration was selected on VAL.
 
-## 7. Milestone 1 Nearest-Neighbour Classification
+## 7. Nearest-Neighbour Classification
 
 All nearest-neighbour implementations used NumPy. For feature vectors \(x_i,x_j\):
 
@@ -310,7 +322,7 @@ The concatenated ALL representation was not always better than ViT alone, indica
 
 ---
 
-# Milestone 2
+# Fine-Tuned Classifiers and Segmentation
 
 ## 8. Shared Classification Protocol
 
@@ -329,11 +341,11 @@ All three fine-tuning runs used:
 
 For ResNet-50 and ConvNeXt-Tiny the complete model parameters were trainable. ViT-B/16 was also not frozen in the training implementation. The three classifier heads were replaced with 37-output linear heads.
 
-### Table 2.1 — classifier and Milestone 1 comparison
+### Table 2.1 — classifier comparison
 
 | Model | VAL accuracy | Macro-F1 | Parameters | Size (MB) | Training (s) | Inference (ms/image) |
 |---|---:|---:|---:|---:|---:|---:|
-| Milestone 1 best k-NN | 91.30% | 91.20% | — | — | — | 1.929 |
+| Frozen-feature k-NN | 91.30% | 91.20% | — | — | — | 1.929 |
 | ResNet-50 | 91.85% | 91.87% | 23,583,845 | 90.27 | 311.4 | 2.086 |
 | ViT-B/16 | 80.43% | 80.10% | 85,827,109 | 327.46 | 631.6 | 8.169 |
 | ConvNeXt-Tiny | 93.07% | 93.05% | 27,848,581 | 106.30 | 531.6 | 2.755 |
@@ -664,9 +676,9 @@ The GUI image tabs run computation in worker threads so the interface remains re
 
 ## 13. Protocol, Hardware, and Reproducibility
 
-Milestone 1 used NumPy/Python for feature extraction and nearest-neighbour classification. The mRMR package was `mrmr-selection` 0.2.6. Milestone 1 recorded no random seed because k-NN and mRMR were deterministic on fixed splits.
+The classical stage used NumPy/Python for feature extraction and nearest-neighbour classification. The mRMR package was `mrmr-selection` 0.2.6. It recorded no random seed because k-NN and mRMR were deterministic on fixed splits.
 
-The recorded Milestone 1 environment was:
+The recorded classical-stage environment was:
 
 - Windows 11,
 - Intel 20-core-class processor,
@@ -691,7 +703,7 @@ Reproducibility artifacts:
 
 ### What worked
 
-- Fine-tuned ConvNeXt-Tiny improved over the best Milestone 1 k-NN VAL result by about 1.77 percentage points in the base comparison.
+- Fine-tuned ConvNeXt-Tiny improved over the strongest frozen-feature k-NN VAL result by about 1.77 percentage points in the base comparison.
 - ResNet-50 was competitive and had lower training time and checkpoint size than ConvNeXt-Tiny.
 - The semantic model exceeded 92% pixel accuracy on TEST.
 - Mask R-CNN produced strong box AP and mask AP@0.50.
